@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ire-website/admin/
+
+Sitemap: https://irehwaitforit-lab.github.io/ire-website/sitemap.xml

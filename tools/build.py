@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""posts.json 으로 검색엔진용 파일을 만들어요.
+
+- posts/<주소>.html  : 글마다 따로 열리는 페이지 (검색 결과에 뜨는 페이지)
+- index.html         : 기록 칸에 글을 미리 넣어 둬요 (자바스크립트 없이도 읽히게)
+- posts.generated.json : 첫 화면이 쓰는 글 목록 (글 주소 포함)
+- sitemap.xml, robots.txt
+
+관리자 화면에서 글을 저장하면 GitHub Actions가 이 파일을 자동으로 돌려요.
+"""
+import hashlib
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://irehwaitforit-lab.github.io/ire-website/"
+BASE_PATH = "/ire-website/"
+SITE_NAME = "이레의 기록"
+COLS = [
+    ("웨잇포잇", "출판사 대표", "웨잇포잇출판사", "w-press"),
+    ("작가 이레", "작가", "이레", "w-writer"),
+    ("릴리쌤", "영어 선생님", "릴리쌤", "w-teacher"),
+]
+STEP = 5  # 첫 화면 칸마다 처음 보여 주는 글 수 (index.html 의 STEP 과 맞춤)
+
+e = lambda s: html.escape(str(s or ""), quote=True)
+
+
+def slug_for(p):
+    key = f"{p['date']}|{p['title']}"
+    return f"{p['date']}-{hashlib.sha1(key.encode('utf-8')).hexdigest()[:6]}"
+
+
+def abs_url(path):
+    if not path:
+        return ""
+    if path.startswith("http"):
+        return path
+    if path.startswith(BASE_PATH):
+        path = path[len(BASE_PATH):]
+    return SITE + path.lstrip("/")
+
+
+def rel_img(path):
+    """첫 화면 기준 상대 주소로 바꿔요."""
+    if not path or path.startswith("http"):
+        return path
+    if path.startswith(BASE_PATH):
+        return path[len(BASE_PATH):]
+    return path.lstrip("/")
+
+
+def summary(body, n=150):
+    t = re.sub(r"\s+", " ", body).strip()
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+
+
+def load_posts():
+    data = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
+    posts = []
+    for p in data.get("posts") or []:
+        if not p or not p.get("title"):
+            continue
+        p = dict(p)
+        p["date"] = str(p.get("date") or "")[:10]
+        p["body"] = str(p.get("body") or "")
+        p["slug"] = slug_for(p)
+        posts.append(p)
+    posts.sort(key=lambda p: p["date"], reverse=True)
+    return posts
+
+
+POST_TMPL = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | {site}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{site}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+{og_image}<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="{date}">
+<script type="application/ld+json">{ld}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{{--bg:#fff;--ink:#151515;--soft:#6b6b6b;--line:#e6e6e6;--acc:#24407a}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}}
+a{{color:inherit}}
+nav{{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}}
+nav div{{max-width:760px;margin:0 auto;min-height:60px;display:flex;align-items:center;justify-content:space-between}}
+.logo{{font-family:"Gowun Batang",serif;font-size:20px;font-weight:700;text-decoration:none}}
+nav .back{{font-size:15px;color:var(--soft);text-decoration:none}}
+main{{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}}
+.k{{color:var(--acc);font-size:14px;font-weight:500}}
+h1{{font-family:"Gowun Batang",serif;font-size:clamp(28px,5vw,40px);line-height:1.3;letter-spacing:-.02em;margin:8px 0 10px}}
+time{{color:var(--soft);font-size:15px}}
+figure{{margin:28px 0}}
+img{{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}}
+figcaption{{font-size:14px;color:var(--soft);margin-top:8px}}
+.body p{{margin:0 0 1.2em}}
+.more{{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}}
+footer{{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}}
+</style>
+</head>
+<body>
+<nav><div><a class="logo" href="../">이레</a><a class="back" href="../#{col_id}">← 기록 전체 보기</a></div></nav>
+<main>
+<article>
+<div class="k">{cat}</div>
+<h1>{title}</h1>
+<time datetime="{date}">{date}</time>
+{figure}<div class="body">
+{paras}
+</div>
+</article>
+<div class="more"><a href="../#{col_id}">{col_name}의 다른 기록 보기</a></div>
+</main>
+<footer>© 2026 이레 · 웨잇포잇출판사. All rights reserved.</footer>
+</body>
+</html>
+"""
+
+
+def write_post_pages(posts):
+    out = ROOT / "posts"
+    out.mkdir(exist_ok=True)
+    keep = set()
+    col_of = {c: (cid, name) for c, _, name, cid in COLS}
+    for p in posts:
+        url = f"{SITE}posts/{p['slug']}.html"
+        img = abs_url(p.get("image", ""))
+        desc = summary(p["body"])
+        paras = "\n".join(
+            "<p>" + e(chunk).replace("\n", "<br>") + "</p>"
+            for chunk in re.split(r"\n\s*\n", p["body"].strip())
+            if chunk.strip()
+        )
+        figure = ""
+        og_image = ""
+        if img:
+            alt = p.get("alt") or p["title"]
+            figure = f'<figure><img src="{e(img)}" alt="{e(alt)}"><figcaption>{e(alt)}</figcaption></figure>\n'
+            og_image = f'<meta property="og:image" content="{e(img)}">\n'
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": p["title"],
+            "datePublished": p["date"],
+            "author": {"@type": "Person", "name": "이레"},
+            "publisher": {"@type": "Organization", "name": "웨잇포잇출판사"},
+            "mainEntityOfPage": url,
+            "description": desc,
+        }
+        if img:
+            ld["image"] = [img]
+        cid, cname = col_of.get(p.get("cat"), ("work", "이레"))
+        page = POST_TMPL.format(
+            title=e(p["title"]), site=SITE_NAME, desc=e(desc), url=e(url),
+            og_image=og_image, date=e(p["date"]),
+            ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+            cat=e(p.get("cat")), figure=figure, paras=paras,
+            col_id=cid, col_name=e(cname),
+        )
+        name = f"{p['slug']}.html"
+        (out / name).write_text(page, encoding="utf-8")
+        keep.add(name)
+    for f in out.glob("*.html"):
+        if f.name not in keep:
+            f.unlink()
+
+
+def post_card(p):
+    img = rel_img(p.get("image", ""))
+    pic = f'<img class="pimg" src="{e(img)}" alt="{e(p.get("alt") or p["title"])}" loading="lazy">' if img else ""
+    return (
+        f'<article class="post"><time>{e(p["date"])}</time>'
+        f'<h4><a href="posts/{p["slug"]}.html">{e(p["title"])}</a></h4>{pic}'
+        f'<div class="body">{e(p["body"])}</div>'
+        f'<div class="pacts"><a class="lnk" href="posts/{p["slug"]}.html">전체 읽기</a></div></article>'
+    )
+
+
+def update_index(posts):
+    idx = ROOT / "index.html"
+    s = idx.read_text(encoding="utf-8")
+    cols = []
+    for c, k, h, cid in COLS:
+        lst = [p for p in posts if p.get("cat") == c]
+        inner = "".join(post_card(p) for p in lst) or '<div class="empty">아직 올라온 기록이 없어요.</div>'
+        cols.append(
+            f'<article class="work" id="{cid}"><div class="k">{k}</div><h3>{h}</h3>'
+            f'<div class="plist" data-col="{c}">{inner}</div></article>'
+        )
+    block = "<!--STATIC-POSTS-->" + "".join(cols) + "<!--/STATIC-POSTS-->"
+    s2, n = re.subn(r"<!--STATIC-POSTS-->.*?<!--/STATIC-POSTS-->", lambda m: block, s, flags=re.S)
+    assert n == 1, "index.html 에 STATIC-POSTS 표시가 없어요"
+    if s2 != s:
+        idx.write_text(s2, encoding="utf-8")
+
+
+def write_generated(posts):
+    (ROOT / "posts.generated.json").write_text(
+        json.dumps({"posts": posts}, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+
+
+def write_sitemap(posts):
+    newest = posts[0]["date"] if posts else ""
+    rows = [f"  <url><loc>{SITE}</loc>{f'<lastmod>{newest}</lastmod>' if newest else ''}</url>"]
+    rows += [f"  <url><loc>{SITE}posts/{p['slug']}.html</loc><lastmod>{p['date']}</lastmod></url>" for p in posts]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n",
+        encoding="utf-8",
+    )
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nDisallow: {BASE_PATH}admin/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8"
+    )
+
+
+if __name__ == "__main__":
+    posts = load_posts()
+    write_post_pages(posts)
+    update_index(posts)
+    write_generated(posts)
+    write_sitemap(posts)
+    print(f"글 {len(posts)}개 반영")

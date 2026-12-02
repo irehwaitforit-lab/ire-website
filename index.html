@@ -9,6 +9,11 @@
 <meta property="og:title" content="이레의 기록">
 <meta property="og:description" content="쓰고, 가르치고, 책을 만드는 사람">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://irehwaitforit-lab.github.io/ire-website/">
+<meta property="og:site_name" content="이레의 기록">
+<link rel="canonical" href="https://irehwaitforit-lab.github.io/ire-website/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<!--SITE-VERIFY-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -68,6 +73,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wra
 .post.open .body{display:block}
 .post .pimg{display:block;width:100%;height:auto;border-radius:6px;margin:4px 0 12px;border:1px solid var(--line)}
 .pacts{display:flex;gap:14px;margin-top:6px}
+.post h4 a{text-decoration:none}.post h4 a:hover{text-decoration:underline}
+a.lnk{text-decoration:none}
 .lnk{font:inherit;font-size:14px;background:none;border:0;padding:6px 0;color:var(--acc);cursor:pointer;min-height:32px}
 .more{margin-top:16px}
 
@@ -145,7 +152,17 @@ footer .copy{display:block;margin-top:32px;padding-top:18px;border-top:1px solid
 
 <section class="band" id="work"><div class="wrap">
   <div class="head"><h2>기록</h2></div>
-  <div class="grid3" id="cols"></div>
+  <div class="grid3" id="cols"><!--STATIC-POSTS--><article class="work" id="w-press"><div class="k">출판사 대표</div><h3>웨잇포잇출판사</h3><div class="plist" data-col="웨잇포잇"><div class="empty">아직 올라온 기록이 없어요.</div></div></article><article class="work" id="w-writer"><div class="k">작가</div><h3>이레</h3><div class="plist" data-col="작가 이레"><article class="post"><time>2026-12-02</time><h4><a href="posts/2026-12-02-34ed8d.html">이레 작가, 북토크 강연료 전액에 사비 더해 삼산동 아이들에게 기부</a></h4><img class="pimg" src="images/2026-12-02-samsan-donation.jpg" alt="삼산동 행정복지센터 기부금 전달식 — 나눔천사 착한출발" loading="lazy"><div class="body">울산 작가 이레, &#x27;나눔천사 착한출발&#x27; 동참… 받은 응원을 다시 아이들에게
+
+&#x27;완벽하지 않은 하루도 선물이야&#x27;의 저자인 울산 작가 이레(1인 출판사 웨잇포잇 대표)가 2일 오전 울산 남구 삼산동 행정복지센터를 찾아 지역 아이들을 위한 기부금을 전달했다.
+
+이번 기부금은 이레 작가가 지난 11월 17일 삼산동에서 연 북토크 &#x27;나를 위로하는 글쓰기&#x27;의 강연료 전액에 사비를 더해 마련했다. 당시 북토크에는 지역 주민 20여 명이 참석해 작가가 살아온 이야기와 책을 쓰게 된 계기를 함께 나눴다.
+
+기부금은 삼산동지역사회보장협의체와 울산사회복지공동모금회의 &#x27;나눔천사 착한출발&#x27; 캠페인을 통해 전달됐으며, 지역 내 소년소녀가장 등 도움이 필요한 아이들을 위해 쓰일 예정이다.
+
+이레 작가는 &quot;어릴 때 많은 분들의 도움으로 버틸 수 있었다. 이번에는 내가 누군가의 희망이 되고 싶었다&quot;며 주민들과 나눈 이야기에서 &quot;살아오며 받은 마음을 아이들에게 돌려주고 싶다&quot;고 말했다.
+
+이레 작가는 &#x27;완벽하지 않은 하루도 선물이야&#x27;, &#x27;서툰 하루도 결국엔 빛날거야&#x27;, &#x27;어른이를 위한 동화인데 제목을 뭐라하지?&#x27; 등 다섯 권의 책을 펴냈으며, 울산을 기반으로 글쓰기와 인문학 강연을 이어 오고 있다.</div><div class="pacts"><a class="lnk" href="posts/2026-12-02-34ed8d.html">전체 읽기</a></div></article></div></article><article class="work" id="w-teacher"><div class="k">영어 선생님</div><h3>릴리쌤</h3><div class="plist" data-col="릴리쌤"><div class="empty">아직 올라온 기록이 없어요.</div></div></article><!--/STATIC-POSTS--></div>
 </div></section>
 
 <footer id="contact"><div class="wrap">
@@ -177,16 +194,15 @@ $('#shelf').innerHTML=sv;
 
 /* posts */
 const COLS=[{c:'웨잇포잇',k:'출판사 대표',h:'웨잇포잇출판사',id:'w-press'},{c:'작가 이레',k:'작가',h:'이레',id:'w-writer'},{c:'릴리쌤',k:'영어 선생님',h:'릴리쌤',id:'w-teacher'}];
-const STEP=3;const shown={};
-let posts=null;
-$('#cols').innerHTML=COLS.map(o=>`<article class="work" id="${o.id}"><div class="k">${o.k}</div><h3>${o.h}</h3><div class="plist" data-col="${o.c}"></div></article>`).join('');
+const STEP=3;let posts=null;
+if(!$('#cols .work'))$('#cols').innerHTML=COLS.map(o=>`<article class="work" id="${o.id}"><div class="k">${o.k}</div><h3>${o.h}</h3><div class="plist" data-col="${o.c}"></div></article>`).join('');
 function renderPosts(){
   for(const o of COLS){
     const el=document.querySelector(`.plist[data-col="${o.c}"]`);
-    if(posts===null){el.innerHTML='<div class="empty">불러오는 중…</div>';continue}
+    if(posts===null)continue;
     const list=posts.filter(p=>p.cat===o.c),n=shown[o.c]||STEP;
-    el.innerHTML=list.length?list.slice(0,n).map(p=>`<article class="post"><time>${esc(p.date)}</time><h4>${esc(p.title)}</h4>${p.image?`<img class="pimg" src="${esc(p.image)}" alt="${esc(p.alt||p.title)}" loading="lazy">`:''}<div class="body">${esc(p.body)}</div><div class="pacts"><button class="lnk" type="button" data-open>펼치기</button></div></article>`).join('')+(list.length>n?`<button class="btn ghost more" type="button" data-more="${o.c}">이전 기록 더 보기 (${list.length-n})</button>`:''):'<div class="empty">아직 올라온 기록이 없어요.</div>';
-    for(const b of el.querySelectorAll('.post')){const body=b.querySelector('.body');if(body.scrollHeight<=body.clientHeight+2)b.querySelector('[data-open]').remove()}
+    el.innerHTML=list.length?list.slice(0,n).map(p=>`<article class="post"><time>${esc(p.date)}</time><h4>${p.slug?`<a href="posts/${esc(p.slug)}.html">${esc(p.title)}</a>`:esc(p.title)}</h4>${p.image?`<img class="pimg" src="${esc(p.image)}" alt="${esc(p.alt||p.title)}" loading="lazy">`:''}<div class="body">${esc(p.body)}</div><div class="pacts"><button class="lnk" type="button" data-open>펼치기</button>${p.slug?` <a class="lnk" href="posts/${esc(p.slug)}.html">전체 읽기</a>`:''}</div></article>`).join('')+(list.length>n?`<button class="btn ghost more" type="button" data-more="${o.c}">이전 기록 더 보기 (${list.length-n})</button>`:''):'<div class="empty">아직 올라온 기록이 없어요.</div>';
+    for(const b of el.querySelectorAll('.post')){const body=b.querySelector('.body');if(body.scrollHeight<=body.clientHeight+2)b.querySelector('[data-open]')?.remove()}
   }
 }
 $('#cols').addEventListener('click',e=>{
@@ -196,7 +212,7 @@ $('#cols').addEventListener('click',e=>{
 renderPosts();
 
 /* load posts from posts.json (edited through /admin) */
-fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{posts:[]}).then(d=>{
+fetch('posts.generated.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{posts:[]})).then(d=>{
   posts=(Array.isArray(d.posts)?d.posts:[]).filter(p=>p&&p.title).map(p=>({...p,date:String(p.date||'').slice(0,10),body:String(p.body||'')})).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   renderPosts();
 }).catch(()=>{posts=[];renderPosts()});
