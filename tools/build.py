@@ -56,7 +56,8 @@ def rel_img(path):
 
 def plain(body):
     """마크다운 표시(사진·제목 기호·굵게·링크)를 빼고 글만 남겨요."""
-    t = re.sub(r"^\s*!\[[^\]]*\]\([^)]*\)\s*$", "", body, flags=re.M)
+    t = YT_LINE.sub("", body)
+    t = re.sub(r"^\s*!\[[^\]]*\]\([^)]*\)\s*$", "", t, flags=re.M)
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
     t = re.sub(r"^\s{0,3}#{1,6}\s*", "", t, flags=re.M)
@@ -66,9 +67,24 @@ def plain(body):
     return t.strip()
 
 
+YT_LINE = re.compile(r"^\s*@youtube\s+([A-Za-z0-9_-]{11})\s*$", re.M)
+
+
+def youtube_embed(vid):
+    return (
+        '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '" '
+        'title="YouTube 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+    )
+
+
 def body_html(body):
-    src = body.replace("&", "&amp;").replace("<", "&lt;")
+    vids = YT_LINE.findall(body)
+    src = YT_LINE.sub(lambda m: "\n\nYTEMBED" + m.group(1) + "\n\n", body)
+    src = src.replace("&", "&amp;").replace("<", "&lt;")
     h = markdown.markdown(src, extensions=["nl2br", "sane_lists"], output_format="html")
+    for v in vids:
+        h = h.replace("<p>YTEMBED" + v + "</p>", youtube_embed(v))
     # 문단에 사진만 있으면 설명이 붙은 그림으로 바꿔요
     def fig(m):
         img = m.group(1)
@@ -139,6 +155,8 @@ figcaption{{font-size:14px;color:var(--soft);margin-top:8px}}
 .body h2,.body h3{{font-family:"Gowun Batang",serif;font-size:24px;line-height:1.35;margin:1.8em 0 .6em}}
 .body ul,.body ol{{padding-left:1.3em;margin:0 0 1.2em}}
 .body blockquote{{margin:0 0 1.2em;padding-left:16px;border-left:3px solid var(--line);color:var(--soft)}}
+.video{{position:relative;aspect-ratio:16/9;margin:28px 0;border-radius:8px;overflow:hidden;background:#000}}
+.video iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
 .more{{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}}
 footer{{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}}
 </style>
