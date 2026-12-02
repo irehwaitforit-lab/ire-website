@@ -44,6 +44,14 @@ collections:
               - label: 제목
                 name: title
                 widget: string
+              - label: 사진 (선택)
+                name: image
+                widget: image
+                required: false
+              - label: 사진 설명 (선택)
+                name: alt
+                widget: string
+                required: false
               - label: 내용
                 name: body
                 widget: text

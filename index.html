@@ -66,6 +66,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wra
 .post h4{font-family:"Gowun Batang",serif;font-size:20px;line-height:1.3;margin:4px 0 8px}
 .post .body{color:var(--ink);white-space:pre-wrap;font-size:15.5px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .post.open .body{display:block}
+.post .pimg{display:block;width:100%;height:auto;border-radius:6px;margin:4px 0 12px;border:1px solid var(--line)}
 .pacts{display:flex;gap:14px;margin-top:6px}
 .lnk{font:inherit;font-size:14px;background:none;border:0;padding:6px 0;color:var(--acc);cursor:pointer;min-height:32px}
 .more{margin-top:16px}
@@ -184,7 +185,7 @@ function renderPosts(){
     const el=document.querySelector(`.plist[data-col="${o.c}"]`);
     if(posts===null){el.innerHTML='<div class="empty">불러오는 중…</div>';continue}
     const list=posts.filter(p=>p.cat===o.c),n=shown[o.c]||STEP;
-    el.innerHTML=list.length?list.slice(0,n).map(p=>`<article class="post"><time>${esc(p.date)}</time><h4>${esc(p.title)}</h4><div class="body">${esc(p.body)}</div><div class="pacts"><button class="lnk" type="button" data-open>펼치기</button></div></article>`).join('')+(list.length>n?`<button class="btn ghost more" type="button" data-more="${o.c}">이전 기록 더 보기 (${list.length-n})</button>`:''):'<div class="empty">아직 올라온 기록이 없어요.</div>';
+    el.innerHTML=list.length?list.slice(0,n).map(p=>`<article class="post"><time>${esc(p.date)}</time><h4>${esc(p.title)}</h4>${p.image?`<img class="pimg" src="${esc(p.image)}" alt="${esc(p.alt||p.title)}" loading="lazy">`:''}<div class="body">${esc(p.body)}</div><div class="pacts"><button class="lnk" type="button" data-open>펼치기</button></div></article>`).join('')+(list.length>n?`<button class="btn ghost more" type="button" data-more="${o.c}">이전 기록 더 보기 (${list.length-n})</button>`:''):'<div class="empty">아직 올라온 기록이 없어요.</div>';
     for(const b of el.querySelectorAll('.post')){const body=b.querySelector('.body');if(body.scrollHeight<=body.clientHeight+2)b.querySelector('[data-open]').remove()}
   }
 }
