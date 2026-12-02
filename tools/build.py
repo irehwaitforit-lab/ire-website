@@ -14,6 +14,8 @@ import json
 import re
 from pathlib import Path
 
+import markdown
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://irehwaitforit-lab.github.io/ire-website/"
 BASE_PATH = "/ire-website/"
@@ -52,8 +54,33 @@ def rel_img(path):
     return path.lstrip("/")
 
 
+def plain(body):
+    """마크다운 표시(사진·제목 기호·굵게·링크)를 빼고 글만 남겨요."""
+    t = re.sub(r"^\s*!\[[^\]]*\]\([^)]*\)\s*$", "", body, flags=re.M)
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+    t = re.sub(r"^\s{0,3}#{1,6}\s*", "", t, flags=re.M)
+    t = re.sub(r"^\s{0,3}>\s?", "", t, flags=re.M)
+    t = t.replace("**", "").replace("__", "")
+    t = re.sub(r"\n{3,}", "\n\n", t)
+    return t.strip()
+
+
+def body_html(body):
+    src = body.replace("&", "&amp;").replace("<", "&lt;")
+    h = markdown.markdown(src, extensions=["nl2br", "sane_lists"], output_format="html")
+    # 문단에 사진만 있으면 설명이 붙은 그림으로 바꿔요
+    def fig(m):
+        img = m.group(1)
+        alt = re.search(r'alt="([^"]*)"', img)
+        cap = f"<figcaption>{alt.group(1)}</figcaption>" if alt and alt.group(1) else ""
+        img = img.replace("<img ", '<img loading="lazy" ', 1)
+        return f"<figure>{img}{cap}</figure>"
+    return re.sub(r"<p>\s*(<img [^>]*>)\s*</p>", fig, h)
+
+
 def summary(body, n=150):
-    t = re.sub(r"\s+", " ", body).strip()
+    t = re.sub(r"\s+", " ", plain(body)).strip()
     return t if len(t) <= n else t[: n - 1].rstrip() + "…"
 
 
@@ -66,6 +93,7 @@ def load_posts():
         p = dict(p)
         p["date"] = str(p.get("date") or "")[:10]
         p["body"] = str(p.get("body") or "")
+        p["card"] = plain(p["body"])
         p["slug"] = slug_for(p)
         posts.append(p)
     posts.sort(key=lambda p: p["date"], reverse=True)
@@ -108,6 +136,9 @@ figure{{margin:28px 0}}
 img{{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}}
 figcaption{{font-size:14px;color:var(--soft);margin-top:8px}}
 .body p{{margin:0 0 1.2em}}
+.body h2,.body h3{{font-family:"Gowun Batang",serif;font-size:24px;line-height:1.35;margin:1.8em 0 .6em}}
+.body ul,.body ol{{padding-left:1.3em;margin:0 0 1.2em}}
+.body blockquote{{margin:0 0 1.2em;padding-left:16px;border-left:3px solid var(--line);color:var(--soft)}}
 .more{{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}}
 footer{{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}}
 </style>
@@ -140,11 +171,7 @@ def write_post_pages(posts):
         url = f"{SITE}posts/{p['slug']}.html"
         img = abs_url(p.get("image", ""))
         desc = summary(p["body"])
-        paras = "\n".join(
-            "<p>" + e(chunk).replace("\n", "<br>") + "</p>"
-            for chunk in re.split(r"\n\s*\n", p["body"].strip())
-            if chunk.strip()
-        )
+        paras = body_html(p["body"])
         figure = ""
         og_image = ""
         if img:
@@ -185,7 +212,7 @@ def post_card(p):
     return (
         f'<article class="post"><time>{e(p["date"])}</time>'
         f'<h4><a href="posts/{p["slug"]}.html">{e(p["title"])}</a></h4>{pic}'
-        f'<div class="body">{e(p["body"])}</div>'
+        f'<div class="body">{e(p["card"])}</div>'
         f'<div class="pacts"><a class="lnk" href="posts/{p["slug"]}.html">전체 읽기</a></div></article>'
     )
 

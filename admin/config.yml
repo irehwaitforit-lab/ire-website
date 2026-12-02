@@ -54,4 +54,5 @@ collections:
                 required: false
               - label: 내용
                 name: body
-                widget: text
+                widget: markdown
+                hint: 글 중간에 사진을 넣으려면 편집기의 이미지(+) 버튼을 누르세요.

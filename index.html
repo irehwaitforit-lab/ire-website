@@ -154,18 +154,19 @@ footer .copy{display:block;margin-top:32px;padding-top:18px;border-top:1px solid
 <section class="band" id="work"><div class="wrap">
   <div class="head"><h2>기록</h2></div>
   <div class="grid3" id="cols"><!--STATIC-POSTS--><article class="work" id="w-press"><div class="k">출판사 대표</div><h3>웨잇포잇출판사</h3><div class="plist" data-col="웨잇포잇"><article class="post"><time>2026-12-03</time><h4><a href="posts/2026-12-03-616664.html">인디자인 대체 프로그램, 1인 출판사가 찾아본 무료 대안 – 어피니티·스크리버스·캔바</a></h4><img class="pimg" src="images/2026-12-03-indesign-alternatives.jpg" alt="인디자인·어피니티·스크리버스·캔바 비용과 장단점 비교 (2026년 12월 기준)" loading="lazy"><div class="body">1인 출판사를 하면서 매달 빠져나가는 돈 중에 제일 아까운 게 인디자인 구독료다. 단일 앱만 써도 월 3만 800원, 1년이면 37만 원쯤 된다. 책을 매달 내는 것도 아닌데 프로그램 값은 매달 나간다. 그래서 대안을 찾아봤다.
-
 어피니티 (Affinity)
+
 지금 제일 현실적인 대안이다. 원래 유료였던 Affinity Publisher가 캔바에 인수된 뒤 사진·디자인·편집이 한 앱으로 합쳐졌고, 무료가 됐다. 캔바 계정만 있으면 쓸 수 있다. 2026년 9월 업데이트부터는 인디자인 파일(INDD)도 바로 열 수 있어서, 예전 책 파일을 옮기기도 쉬워졌다. 다만 한글 조판은 인디자인만큼 손에 익은 사람이 많지 않으니, 첫 책은 꼭 시험 인쇄를 한 번 해 보는 게 좋다.
-
 스크리버스 (Scribus)
+
 완전 무료 오픈소스다. 기능이 잘린 무료판이 따로 있는 것도 아니다. 대신 한글 글꼴이 목록에 안 뜨거나 PDF에 제대로 안 들어가는 경우가 있어서, 설정에 손이 많이 간다. 시간이 있고 만지는 걸 좋아하는 사람에게 맞다.
-
 캔바 (Canva)
-카드뉴스, 짧은 전자책, 북페어 홍보물 정도는 캔바로 충분하다. 하지만 200쪽이 넘는 종이책 본문을 짜기엔 부족하다.
 
+카드뉴스, 짧은 전자책, 북페어 홍보물 정도는 캔바로 충분하다. 하지만 200쪽이 넘는 종이책 본문을 짜기엔 부족하다.
 그래도 인디자인이 필요한 경우
+
 인쇄소나 외주 디자이너와 파일을 주고받아야 한다면 아직은 인디자인이 편하다. 서로 같은 프로그램을 쓰는 게 실수를 줄이니까.
+그래서 나는?
 
 이렇게 다 찾아봐 놓고, 나는 아직 인디자인을 쓴다. 손에 익은 단축키와 지난 책 파일들을 두고 떠나기가 쉽지 않다. 매달 구독료를 내는 슬픈 개미다. 그래도 다음 책은 어피니티로 한 번 만들어 볼까 싶다.
 
@@ -234,7 +235,7 @@ function renderPosts(){
     const el=document.querySelector(`.plist[data-col="${o.c}"]`);
     if(posts===null)continue;
     const list=posts.filter(p=>p.cat===o.c),n=shown[o.c]||STEP;
-    el.innerHTML=list.length?list.slice(0,n).map(p=>`<article class="post"><time>${esc(p.date)}</time><h4>${p.slug?`<a href="posts/${esc(p.slug)}.html">${esc(p.title)}</a>`:esc(p.title)}</h4>${p.image?`<img class="pimg" src="${esc(p.image)}" alt="${esc(p.alt||p.title)}" loading="lazy">`:''}<div class="body">${esc(p.body)}</div><div class="pacts"><button class="lnk" type="button" data-open>펼치기</button>${p.slug?` <a class="lnk" href="posts/${esc(p.slug)}.html">전체 읽기</a>`:''}</div></article>`).join('')+(list.length>n?`<button class="btn ghost more" type="button" data-more="${o.c}">이전 기록 더 보기 (${list.length-n})</button>`:''):'<div class="empty">아직 올라온 기록이 없어요.</div>';
+    el.innerHTML=list.length?list.slice(0,n).map(p=>`<article class="post"><time>${esc(p.date)}</time><h4>${p.slug?`<a href="posts/${esc(p.slug)}.html">${esc(p.title)}</a>`:esc(p.title)}</h4>${p.image?`<img class="pimg" src="${esc(p.image)}" alt="${esc(p.alt||p.title)}" loading="lazy">`:''}<div class="body">${esc(p.card??p.body)}</div><div class="pacts"><button class="lnk" type="button" data-open>펼치기</button>${p.slug?` <a class="lnk" href="posts/${esc(p.slug)}.html">전체 읽기</a>`:''}</div></article>`).join('')+(list.length>n?`<button class="btn ghost more" type="button" data-more="${o.c}">이전 기록 더 보기 (${list.length-n})</button>`:''):'<div class="empty">아직 올라온 기록이 없어요.</div>';
     for(const b of el.querySelectorAll('.post')){const body=b.querySelector('.body');if(body.scrollHeight<=body.clientHeight+2)b.querySelector('[data-open]')?.remove()}
   }
 }
