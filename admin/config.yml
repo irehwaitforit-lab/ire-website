@@ -1,0 +1,49 @@
+# 이레의 기록 관리자 화면 설정 (Decap CMS)
+# 글은 irehwaitforit-lab/ire-website 저장소의 posts.json 에 저장돼요.
+backend:
+  name: github
+  repo: irehwaitforit-lab/ire-website
+  branch: main
+  commit_messages:
+    update: "기록 수정: {{slug}}"
+
+locale: ko
+site_url: /
+display_url: /
+media_folder: images
+public_folder: /images
+
+collections:
+  - name: site
+    label: 기록
+    files:
+      - name: posts
+        label: 기록 모음 (웨잇포잇 · 이레 · 릴리쌤)
+        file: posts.json
+        format: json
+        fields:
+          - label: 글 목록
+            name: posts
+            widget: list
+            label_singular: 새 기록
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date}} · {{fields.cat}} · {{fields.title}}"
+            fields:
+              - label: 어디에 올릴까요?
+                name: cat
+                widget: select
+                options: ["웨잇포잇", "작가 이레", "릴리쌤"]
+                default: "웨잇포잇"
+              - label: 날짜
+                name: date
+                widget: datetime
+                format: "YYYY-MM-DD"
+                date_format: "YYYY-MM-DD"
+                time_format: false
+              - label: 제목
+                name: title
+                widget: string
+              - label: 내용
+                name: body
+                widget: text
