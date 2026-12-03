@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lily쌤 수업 영상</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f7f4ec; --card:#fff; --ink:#1f2a44; --sub:#6b7280; --line:#e6e0d2;
+    --accent:#2f6b4f; --accent-soft:#e3f0e8; --hl:#ffe680; --bad:#c2410c; --bad-soft:#fdeee6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .brand span{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+  .who{font-size:14px;color:var(--sub)}
+  .who button{margin-left:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  h1{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
+  p.lead{color:var(--sub);margin:0 0 18px;line-height:1.6;font-size:15px}
+  label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+  input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .btn{display:inline-block;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#fff;cursor:pointer}
+  .btn.full{width:100%;margin-top:20px}
+  .btn.ghost{background:transparent;color:var(--sub);border:1px solid var(--line);font-size:13px;padding:6px 10px;font-weight:600}
+  .btn:disabled{opacity:.45;cursor:default}
+  .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1em}
+  .list{display:grid;gap:10px}
+  .item{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .item:hover{border-color:var(--accent)}
+  .item .t{flex:1;font-weight:700}
+  .item .s{font-size:13px;color:var(--sub);margin-top:2px;font-weight:500}
+  .pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#f1efe8;color:var(--sub);white-space:nowrap}
+  .pill.done{background:var(--accent-soft);color:var(--accent)}
+  .player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .player>div,.player iframe{position:absolute;inset:0;width:100%;height:100%}
+  .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:14px;margin-bottom:10px}
+  .vtitle{font-size:19px;font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
+  .stats{margin-top:14px}
+  .bar{height:10px;background:#ece7da;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+  .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:8px;color:var(--sub)}
+  .row b{color:var(--ink)}
+  .cps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .cp{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#f1efe8;color:var(--sub)}
+  .cp.ok{background:var(--accent-soft);color:var(--accent)}
+  .notice{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;background:#fff;border:1px dashed var(--line);color:var(--sub)}
+  .complete{margin-top:14px;padding:16px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-weight:800;text-align:center;font-size:17px;display:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal{position:fixed;inset:0;background:rgba(20,24,36,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+  .modal.on{display:flex}
+  .qbox{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+  .qtag{display:inline-block;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;margin-bottom:10px}
+  .qtext{font-size:18px;font-weight:800;margin:0 0 10px;line-height:1.45}
+  .qsent{font-size:17px;line-height:1.6;padding:12px 14px;background:#fbf8ef;border-left:4px solid var(--hl);border-radius:8px;margin-bottom:14px;font-weight:600}
+  .choices{display:grid;gap:8px}
+  .choice{font:inherit;text-align:left;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+  .choice:hover{border-color:var(--accent)}
+  .choice.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+  .choice.right{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .feedback{margin-top:12px;font-size:15px;line-height:1.55;min-height:1.2em}
+  .feedback.bad{color:var(--bad)} .feedback.good{color:var(--accent);font-weight:700}
+  .testmode{font-size:12px;color:var(--bad);margin-top:8px}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:#a8a29e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span>Lily쌤</span> 수업 영상</div>
+    <div class="who" id="who" hidden></div>
+  </header>
+  <main id="app"></main>
+  <footer>made by Lily쌤</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="qbox">
+    <span class="qtag" id="qtag">확인 문제</span>
+    <p class="qtext" id="qtext"></p>
+    <div class="qsent" id="qsent" hidden></div>
+    <div class="choices" id="qchoices"></div>
+    <div class="feedback" id="qfb"></div>
+    <button class="btn full" id="qnext" hidden>이어서 보기 ▶</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="videos.js"></script>
+<script>
+(function(){
+  const C = window.LILY_CONFIG || {videos:[]};
+  const app = document.getElementById('app');
+  const $ = s => document.querySelector(s);
+
+  // ---------- 저장소 (막혀 있어도 동작하게) ----------
+  const store = {
+    get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+  const ME_KEY = 'lily:me';
+  let me = store.get(ME_KEY);
+  const progKey = vid => `lily:p:${me.cls}:${me.name}:${vid}`;
+
+  function toast(msg, ms){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), ms||2600);
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function renderWho(){
+    const w = $('#who');
+    if(!me){ w.hidden = true; return; }
+    w.hidden = false;
+    w.innerHTML = `${esc(me.cls)} · <b>${esc(me.name)}</b><button class="btn ghost" id="logout">바꾸기</button>`;
+    $('#logout').onclick = () => { if(confirm('반/이름을 바꿀까요?')){ store.del(ME_KEY); me=null; location.href = location.pathname + location.search; } };
+  }
+
+  // ---------- 1. 반·이름 입력 ----------
+  function renderLogin(){
+    const clsField = (C.classes && C.classes.length)
+      ? `<select id="cls"><option value="">반을 골라 주세요</option>${C.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`
+      : `<input id="cls" placeholder="예) 중2 A반" autocomplete="off">`;
+    app.innerHTML = `
+      <div class="card">
+        <h1>반가워요! 👋</h1>
+        <p class="lead">영상을 보기 전에 반과 이름을 적어 주세요.<br>누가 어디까지 봤는지 선생님께 기록이 남아요.</p>
+        <label for="cls">반</label>${clsField}
+        <label for="name">이름</label>
+        <input id="name" placeholder="이름 (실명)" autocomplete="off" maxlength="20">
+        <button class="btn full" id="go">시작하기</button>
+        <div class="err" id="err"></div>
+      </div>`;
+    const go = () => {
+      const cls = $('#cls').value.trim(), name = $('#name').value.trim().replace(/\s+/g,'');
+      if(!cls){ $('#err').textContent = '반을 적어 주세요.'; return; }
+      if(name.length < 2){ $('#err').textContent = '이름을 정확히 적어 주세요.'; return; }
+      me = {cls, name}; store.set(ME_KEY, me); route();
+    };
+    $('#go').onclick = go;
+    $('#name').addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+  }
+
+  // ---------- 2. 영상 목록 ----------
+  function renderList(){
+    const items = C.videos.map(v=>{
+      const p = store.get(progKey(v.id));
+      const pct = p ? p.pct||0 : 0;
+      const pill = p && p.complete ? '<span class="pill done">✅ 완료</span>' : pct ? `<span class="pill">${pct}%</span>` : '<span class="pill">안 봄</span>';
+      return `<a class="item" href="?v=${encodeURIComponent(v.id)}"><div class="t">${esc(v.title)}<div class="s">확인 문제 ${(v.checkpoints||[]).length}개</div></div>${pill}</a>`;
+    }).join('');
+    app.innerHTML = `<h1>어떤 영상을 볼까요?</h1><p class="lead">끝까지 보고 중간 문제까지 풀어야 <b>완료</b>로 기록돼요.</p><div class="list">${items || '<p class="lead">아직 올라온 영상이 없어요.</p>'}</div>`;
+  }
+
+  // ---------- 3. 영상 보기 ----------
+  let ytReady = false, ytWaiters = [];
+  window.onYouTubeIframeAPIReady = () => { ytReady = true; ytWaiters.forEach(f=>f()); };
+  function loadYT(cb){
+    if(ytReady) return cb();
+    ytWaiters.push(cb);
+    if(!document.getElementById('ytapi')){
+      const s = document.createElement('script'); s.id='ytapi'; s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    }
+  }
+
+  function renderWatch(v){
+    const cps = (v.checkpoints||[]).slice().sort((a,b)=>a.time-b.time);
+    const saved = store.get(progKey(v.id)) || {};
+    const S = {
+      watched: saved.watched || '',      // 초 단위 '0101..' 문자열
+      maxReached: saved.maxReached || 0, // 정상 재생으로 도달한 가장 먼 지점
+      passed: saved.passed || {},        // {cpIndex: true}
+      attempts: saved.attempts || {},    // {cpIndex: 시도 횟수}
+      firstOk: saved.firstOk || {},      // {cpIndex: 첫 시도 정답 여부}
+      complete: !!saved.complete,
+      pct: saved.pct || 0,
+      lastT: saved.lastT || 0
+    };
+    let watched = []; for(let i=0;i<S.watched.length;i++) watched[i] = S.watched[i]==='1';
+    let duration = 0, player = null, lastT = null, lastWall = 0, inQuiz = false, lastSentPct = -1, lastSentAt = 0, hiddenPaused = false;
+
+    app.innerHTML = `
+      <a class="back" href="./">← 영상 목록</a>
+      <h2 class="vtitle">${esc(v.title)}</h2>
+      <div class="player"><div id="yt"></div></div>
+      <div class="stats">
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="row"><span>시청률 <b id="pct">0%</b></span><span id="need"></span></div>
+        <div class="cps" id="cps"></div>
+        ${C.endpoint ? '' : '<div class="testmode">⚠ 테스트 모드: 기록 주소가 아직 연결되지 않았어요.</div>'}
+      </div>
+      <div class="complete" id="done">🎉 완료! 선생님께 기록됐어요.</div>
+      <div class="notice">· 처음 보는 구간은 앞으로 건너뛸 수 없어요. 다시 보기(뒤로 가기)는 자유!<br>· 중간에 영상이 멈추면 문제를 풀어야 이어서 볼 수 있어요.${C.pauseWhenHidden ? '<br>· 다른 탭이나 앱으로 가면 영상이 잠깐 멈춰요.' : ''}</div>`;
+
+    function pctNow(){
+      if(!duration) return S.pct;
+      const total = Math.max(1, Math.floor(duration));
+      let n = 0; for(let i=0;i<total;i++) if(watched[i]) n++;
+      return Math.min(100, Math.round(n/total*100));
+    }
+    function quizSummary(){
+      if(!cps.length) return { s:'문제 없음', d:'' };
+      const ok = cps.filter((_,i)=>S.firstOk[i]).length;
+      const d = cps.map((c,i)=>{
+        if(!S.passed[i]) return `Q${i+1} 안 풂`;
+        return `Q${i+1} ${S.firstOk[i] ? '○' : '×→○'}(${S.attempts[i]||1}회)`;
+      }).join(' / ');
+      return { s:`${ok}/${cps.length}`, d };
+    }
+    function save(){
+      S.watched = watched.slice(0, Math.floor(duration)||watched.length).map(b=>b?'1':'0').join('');
+      store.set(progKey(v.id), S);
+    }
+    function paint(){
+      S.pct = pctNow();
+      $('#pbar').style.width = S.pct + '%';
+      $('#pct').textContent = S.pct + '%';
+      const left = cps.filter((_,i)=>!S.passed[i]).length;
+      $('#need').textContent = S.complete ? '' : `완료 기준 ${C.completePercent||90}%${cps.length ? ` + 문제 ${left}개 남음` : ''}`;
+      $('#cps').innerHTML = cps.map((c,i)=>`<span class="cp ${S.passed[i]?'ok':''}">Q${i+1} ${S.passed[i]?'✔':fmt(c.time)}</span>`).join('');
+      $('#done').style.display = S.complete ? 'block' : 'none';
+    }
+    function fmt(t){ t=Math.floor(t); return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; }
+
+    function checkComplete(){
+      if(S.complete) return;
+      const allCp = cps.every((_,i)=>S.passed[i]);
+      if(allCp && S.pct >= (C.completePercent||90)){
+        S.complete = true; save(); paint(); send('complete', true);
+        toast('🎉 완료! 수고했어요.', 3500);
+      }
+    }
+
+    function send(event, force){
+      if(!C.endpoint) return;
+      const pct = S.pct, now = Date.now();
+      if(!force && pct === lastSentPct && now - lastSentAt < 120000) return;
+      lastSentPct = pct; lastSentAt = now;
+      const q = quizSummary();
+      const body = JSON.stringify({ event, cls: me.cls, name: me.name, videoId: v.id, videoTitle: v.title, percent: pct, complete: S.complete, quizSummary: q.s, quizDetail: q.d });
+      try{
+        if(event === 'leave' && navigator.sendBeacon){ navigator.sendBeacon(C.endpoint, new Blob([body], {type:'text/plain;charset=utf-8'})); return; }
+        fetch(C.endpoint, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
+      }catch(e){}
+    }
+
+    // ----- 확인 문제 -----
+    function openQuiz(i){
+      inQuiz = true;
+      try{ player.pauseVideo(); }catch(e){}
+      try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+      const c = cps[i];
+      $('#qtag').textContent = `확인 문제 ${i+1} / ${cps.length}`;
+      $('#qtext').textContent = c.question;
+      const qs = $('#qsent'); if(c.sentence){ qs.hidden=false; qs.textContent=c.sentence; } else qs.hidden=true;
+      $('#qfb').textContent=''; $('#qfb').className='feedback';
+      $('#qnext').hidden = true;
+      const box = $('#qchoices'); box.innerHTML='';
+      c.choices.forEach((ch,j)=>{
+        const b = document.createElement('button'); b.className='choice'; b.textContent=ch;
+        b.onclick = () => {
+          if(S.passed[i]) return;
+          S.attempts[i] = (S.attempts[i]||0) + 1;
+          if(j === c.answer){
+            if(S.attempts[i] === 1) S.firstOk[i] = true;
+            S.passed[i] = true; b.classList.add('right');
+            $('#qfb').className='feedback good'; $('#qfb').textContent = S.attempts[i]===1 ? '정답! 👏' : '정답! 이제 이해했죠? 👍';
+            $('#qnext').hidden = false; save(); paint(); send('quiz', true);
+          } else {
+            b.classList.add('wrong'); b.disabled = true;
+            $('#qfb').className='feedback bad'; $('#qfb').textContent = '다시 생각해 봐요. ' + (c.hint ? '💡 ' + c.hint : '');
+            save();
+          }
+        };
+        box.appendChild(b);
+      });
+      $('#modal').classList.add('on');
+    }
+    $('#qnext').onclick = () => {
+      $('#modal').classList.remove('on'); inQuiz = false;
+      lastT = null;
+      try{ player.playVideo(); }catch(e){}
+      checkComplete();
+    };
+
+    // ----- 재생 추적 -----
+    function tick(){
+      if(!player || !player.getCurrentTime) return;
+      const t = player.getCurrentTime(); const state = player.getPlayerState();
+      if(!duration){ duration = player.getDuration() || 0; }
+      const wall = Date.now();
+
+      // 앞으로 건너뛰기 막기
+      if(t > S.maxReached + 2 && (lastT === null || t - lastT > ((wall-lastWall)/1000)*(player.getPlaybackRate()||1) + 1.5)){
+        player.seekTo(S.maxReached, true); lastT = S.maxReached; lastWall = wall;
+        toast('처음 보는 구간은 건너뛸 수 없어요 🙅');
+        return;
+      }
+
+      if(state === YT.PlayerState.PLAYING && !inQuiz){
+        if(lastT !== null && t >= lastT){
+          for(let s=Math.floor(lastT); s<=Math.floor(t); s++) watched[s] = true;
+          if(t > S.maxReached) S.maxReached = t;
+        }
+        // 확인 문제 시점
+        for(let i=0;i<cps.length;i++){
+          if(!S.passed[i] && t >= cps[i].time){
+            if(t > cps[i].time + 1.5){ player.seekTo(cps[i].time, true); }
+            openQuiz(i); break;
+          }
+        }
+        S.lastT = t;
+        paint();
+        if(wall - lastSentAt > 30000) send('progress');
+        if(Math.floor(wall/1000) % 5 === 0) save();
+        checkComplete();
+      }
+      lastT = t; lastWall = wall;
+    }
+
+    loadYT(()=>{
+      player = new YT.Player('yt', {
+        videoId: v.youtube,
+        playerVars: { rel:0, playsinline:1, modestbranding:1, start: Math.max(0, Math.floor(Math.min(S.lastT, S.maxReached) - 3)) },
+        events: {
+          onReady: () => { duration = player.getDuration()||0; paint(); send('start', true); setInterval(tick, 500); },
+          onStateChange: e => {
+            if(e.data === YT.PlayerState.PAUSED){ save(); send('pause'); }
+            if(e.data === YT.PlayerState.ENDED){
+              if(lastT !== null && duration) for(let s=Math.floor(lastT); s<Math.floor(duration); s++) watched[s] = true;
+              S.maxReached = Math.max(S.maxReached, duration);
+              paint(); save(); send('end', true); checkComplete();
+            }
+            if(e.data === YT.PlayerState.PLAYING){ lastWall = Date.now(); }
+          }
+        }
+      });
+    });
+
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden){
+        save(); send('leave', true);
+        if(C.pauseWhenHidden && player && player.getPlayerState && player.getPlayerState() === YT.PlayerState.PLAYING){ player.pauseVideo(); hiddenPaused = true; }
+      } else if(hiddenPaused){ hiddenPaused = false; toast('다시 왔네요! ▶ 눌러서 이어 보세요'); }
+    });
+    window.addEventListener('pagehide', ()=>{ save(); send('leave', true); });
+    paint();
+  }
+
+  // ---------- 라우팅 ----------
+  function route(){
+    renderWho();
+    if(!me) return renderLogin();
+    const id = new URLSearchParams(location.search).get('v');
+    const v = id && C.videos.find(x=>x.id===id);
+    if(id && !v){ app.innerHTML = '<div class="card"><h1>영상을 찾을 수 없어요</h1><p class="lead">주소를 다시 확인해 주세요.</p><a class="btn" href="./">영상 목록으로</a></div>'; return; }
+    v ? renderWatch(v) : renderList();
+  }
+  route();
+})();
+</script>
+</body>
+</html>
