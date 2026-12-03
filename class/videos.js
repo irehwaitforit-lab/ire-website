@@ -17,7 +17,7 @@
  *         hint    : 틀렸을 때 보여 줄 힌트
  */
 window.LILY_CONFIG = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycby0Q9Z7sPn8ftSGWq8XjbRDrvIJcdPRkJ_EuF5hlrAg-aOzRz83RFfCq4CBeeEkUbsI/exec",
   classes: [],
   completePercent: 90,      // 이 % 이상 보고 문제를 다 풀면 '완료'
   pauseWhenHidden: true,    // 다른 탭·앱으로 가면 영상 자동 일시정지
