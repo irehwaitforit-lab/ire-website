@@ -121,19 +121,19 @@
     if(!me){ w.hidden = true; return; }
     w.hidden = false;
     w.innerHTML = `${esc(me.cls)} · <b>${esc(me.name)}</b><button class="btn ghost" id="logout">바꾸기</button>`;
-    $('#logout').onclick = () => { if(confirm('반/이름을 바꿀까요?')){ store.del(ME_KEY); me=null; location.href = location.pathname + location.search; } };
+    $('#logout').onclick = () => { if(confirm('학년/이름을 바꿀까요?')){ store.del(ME_KEY); me=null; location.href = location.pathname + location.search; } };
   }
 
-  // ---------- 1. 반·이름 입력 ----------
+  // ---------- 1. 학년·이름 입력 ----------
   function renderLogin(){
     const clsField = (C.classes && C.classes.length)
-      ? `<select id="cls"><option value="">반을 골라 주세요</option>${C.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`
-      : `<input id="cls" placeholder="예) 중2 A반" autocomplete="off">`;
+      ? `<select id="cls"><option value="">학년을 골라 주세요</option>${C.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`
+      : `<input id="cls" placeholder="예) 중2" autocomplete="off">`;
     app.innerHTML = `
       <div class="card">
         <h1>반가워요! 👋</h1>
-        <p class="lead">영상을 보기 전에 반과 이름을 적어 주세요.<br>누가 어디까지 봤는지 선생님께 기록이 남아요.</p>
-        <label for="cls">반</label>${clsField}
+        <p class="lead">영상을 보기 전에 학년과 이름을 적어 주세요.<br>누가 어디까지 봤는지 선생님께 기록이 남아요.</p>
+        <label for="cls">학년</label>${clsField}
         <label for="name">이름</label>
         <input id="name" placeholder="이름 (실명)" autocomplete="off" maxlength="20">
         <button class="btn full" id="go">시작하기</button>
@@ -141,7 +141,7 @@
       </div>`;
     const go = () => {
       const cls = $('#cls').value.trim(), name = $('#name').value.trim().replace(/\s+/g,'');
-      if(!cls){ $('#err').textContent = '반을 적어 주세요.'; return; }
+      if(!cls){ $('#err').textContent = '학년을 골라 주세요.'; return; }
       if(name.length < 2){ $('#err').textContent = '이름을 정확히 적어 주세요.'; return; }
       me = {cls, name}; store.set(ME_KEY, me); route();
     };
