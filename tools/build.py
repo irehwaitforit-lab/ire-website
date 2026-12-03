@@ -132,6 +132,9 @@ POST_TMPL = """<!DOCTYPE html>
 {og_image}<meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="{date}">
 <script type="application/ld+json">{ld}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F93SZ6MJQL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-F93SZ6MJQL');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
