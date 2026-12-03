@@ -28,6 +28,8 @@ window.LILY_CONFIG = {
   // 수업(과정) 목록 — 학생에게는 ?c=수업id 주소를 주면 그 수업 영상만 보여요
   courses: [
     { id: "grammar-bridge", title: "예비고1 문법 브릿지", desc: "유닛별 실전 어법 기본편·도전편 풀이" },
+    { id: "naesin", title: "내신대비", desc: "" },
+    { id: "spectrum", title: "스펙트럼", desc: "" },
   ],
 
   videos: [
