@@ -8,7 +8,7 @@
  *     id          : 영상 구분용 짧은 이름 (영문·숫자, 주소에 쓰임 → ?v=unit01-basic)
  *     title       : 학생과 시트에 보이는 제목
  *     youtube     : 유튜브 영상 ID (youtu.be/여기부분)
- *     checkpoints : 영상을 멈추고 낼 확인 문제
+ *     checkpoints : (선택) 정해진 시간에 낼 확인 문제 — 안 쓰면 [] 로 두기
  *         time    : 몇 초에 멈출지 (3분 20초 → 200)
  *         question: 문제
  *         sentence: (선택) 문제에 같이 보여 줄 영어 문장
@@ -21,30 +21,14 @@ window.LILY_CONFIG = {
   classes: [],
   completePercent: 90,      // 이 % 이상 보고 문제를 다 풀면 '완료'
   pauseWhenHidden: true,    // 다른 탭·앱으로 가면 영상 자동 일시정지
+  presenceChecks: 2,        // 영상 중간 랜덤한 순간에 '자리 확인' 몇 번 띄울지 (0이면 끔)
 
   videos: [
     {
       id: "sample",
       title: "샘플 영상 (테스트용)",
       youtube: "M7lc1UVf-VE",
-      checkpoints: [
-        {
-          time: 20,
-          question: "이 문장의 진짜 주어는?",
-          sentence: "The students who live near the school arrive early.",
-          choices: ["the school", "The students", "who", "early"],
-          answer: 1,
-          hint: "who 뒤는 꾸며 주는 말이에요. 괄호 치고 다시 봐요!"
-        },
-        {
-          time: 45,
-          question: "빈칸에 알맞은 동사는?",
-          sentence: "The box of old books ____ very heavy.",
-          choices: ["are", "is"],
-          answer: 1,
-          hint: "of old books는 수식어! 주어는 The box예요."
-        }
-      ]
+      checkpoints: []
     }
   ]
 };

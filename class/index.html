@@ -155,9 +155,9 @@
       const p = store.get(progKey(v.id));
       const pct = p ? p.pct||0 : 0;
       const pill = p && p.complete ? '<span class="pill done">✅ 완료</span>' : pct ? `<span class="pill">${pct}%</span>` : '<span class="pill">안 봄</span>';
-      return `<a class="item" href="?v=${encodeURIComponent(v.id)}"><div class="t">${esc(v.title)}<div class="s">확인 문제 ${(v.checkpoints||[]).length}개</div></div>${pill}</a>`;
+      return `<a class="item" href="?v=${encodeURIComponent(v.id)}"><div class="t">${esc(v.title)}</div>${pill}</a>`;
     }).join('');
-    app.innerHTML = `<h1>어떤 영상을 볼까요?</h1><p class="lead">끝까지 보고 중간 문제까지 풀어야 <b>완료</b>로 기록돼요.</p><div class="list">${items || '<p class="lead">아직 올라온 영상이 없어요.</p>'}</div>`;
+    app.innerHTML = `<h1>어떤 영상을 볼까요?</h1><p class="lead">끝까지 보고 중간 확인까지 눌러야 <b>완료</b>로 기록돼요.</p><div class="list">${items || '<p class="lead">아직 올라온 영상이 없어요.</p>'}</div>`;
   }
 
   // ---------- 3. 영상 보기 ----------
@@ -182,8 +182,11 @@
       firstOk: saved.firstOk || {},      // {cpIndex: 첫 시도 정답 여부}
       complete: !!saved.complete,
       pct: saved.pct || 0,
-      lastT: saved.lastT || 0
+      lastT: saved.lastT || 0,
+      presenceTimes: saved.presenceTimes || null, // 랜덤 '자리 확인' 시점(초)
+      presencePassed: saved.presencePassed || {}
     };
+    const PN = Math.max(0, C.presenceChecks == null ? 2 : C.presenceChecks);
     let watched = []; for(let i=0;i<S.watched.length;i++) watched[i] = S.watched[i]==='1';
     let duration = 0, player = null, lastT = null, lastWall = 0, inQuiz = false, lastSentPct = -1, lastSentAt = 0, hiddenPaused = false;
 
@@ -198,7 +201,7 @@
         ${C.endpoint ? '' : '<div class="testmode">⚠ 테스트 모드: 기록 주소가 아직 연결되지 않았어요.</div>'}
       </div>
       <div class="complete" id="done">🎉 완료! 선생님께 기록됐어요.</div>
-      <div class="notice">· 처음 보는 구간은 앞으로 건너뛸 수 없어요. 다시 보기(뒤로 가기)는 자유!<br>· 중간에 영상이 멈추면 문제를 풀어야 이어서 볼 수 있어요.${C.pauseWhenHidden ? '<br>· 다른 탭이나 앱으로 가면 영상이 잠깐 멈춰요.' : ''}</div>`;
+      <div class="notice">· 처음 보는 구간은 앞으로 건너뛸 수 없어요. 다시 보기(뒤로 가기)는 자유!<br>· 중간에 영상이 갑자기 멈추면 '잘 보고 있어요' 확인을 눌러야 이어서 볼 수 있어요.${C.pauseWhenHidden ? '<br>· 다른 탭이나 앱으로 가면 영상이 잠깐 멈춰요.' : ''}</div>`;
 
     function pctNow(){
       if(!duration) return S.pct;
@@ -206,14 +209,16 @@
       let n = 0; for(let i=0;i<total;i++) if(watched[i]) n++;
       return Math.min(100, Math.round(n/total*100));
     }
+    function presenceOk(){ return Object.keys(S.presencePassed).length; }
     function quizSummary(){
-      if(!cps.length) return { s:'문제 없음', d:'' };
+      const pres = PN ? `자리확인 ${Math.min(presenceOk(),PN)}/${PN}` : '';
+      if(!cps.length) return { s: pres || '-', d: '' };
       const ok = cps.filter((_,i)=>S.firstOk[i]).length;
       const d = cps.map((c,i)=>{
         if(!S.passed[i]) return `Q${i+1} 안 풂`;
         return `Q${i+1} ${S.firstOk[i] ? '○' : '×→○'}(${S.attempts[i]||1}회)`;
       }).join(' / ');
-      return { s:`${ok}/${cps.length}`, d };
+      return { s:`문제 ${ok}/${cps.length}` + (pres ? ` · ${pres}` : ''), d };
     }
     function save(){
       S.watched = watched.slice(0, Math.floor(duration)||watched.length).map(b=>b?'1':'0').join('');
@@ -224,15 +229,17 @@
       $('#pbar').style.width = S.pct + '%';
       $('#pct').textContent = S.pct + '%';
       const left = cps.filter((_,i)=>!S.passed[i]).length;
+      const pLeft = Math.max(0, PN - presenceOk());
       $('#need').textContent = S.complete ? '' : `완료 기준 ${C.completePercent||90}%${cps.length ? ` + 문제 ${left}개 남음` : ''}`;
-      $('#cps').innerHTML = cps.map((c,i)=>`<span class="cp ${S.passed[i]?'ok':''}">Q${i+1} ${S.passed[i]?'✔':fmt(c.time)}</span>`).join('');
+      $('#cps').innerHTML = cps.map((c,i)=>`<span class="cp ${S.passed[i]?'ok':''}">Q${i+1} ${S.passed[i]?'✔':fmt(c.time)}</span>`).join('')
+        + (PN ? `<span class="cp ${pLeft? '' : 'ok'}">👀 자리 확인 ${Math.min(presenceOk(),PN)}/${PN}</span>` : '');
       $('#done').style.display = S.complete ? 'block' : 'none';
     }
     function fmt(t){ t=Math.floor(t); return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; }
 
     function checkComplete(){
       if(S.complete) return;
-      const allCp = cps.every((_,i)=>S.passed[i]);
+      const allCp = cps.every((_,i)=>S.passed[i]) && presenceOk() >= PN;
       if(allCp && S.pct >= (C.completePercent||90)){
         S.complete = true; save(); paint(); send('complete', true);
         toast('🎉 완료! 수고했어요.', 3500);
@@ -284,6 +291,45 @@
       });
       $('#modal').classList.add('on');
     }
+    function openPresence(i){
+      inQuiz = true;
+      try{ player.pauseVideo(); }catch(e){}
+      try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+      const nums = []; while(nums.length < 3){ const n = 1 + Math.floor(Math.random()*9); if(!nums.includes(n)) nums.push(n); }
+      const target = nums[Math.floor(Math.random()*3)];
+      $('#qtag').textContent = '자리 확인 👀';
+      $('#qtext').textContent = `잘 보고 있나요? 숫자 ${target}을(를) 눌러 주세요!`;
+      $('#qsent').hidden = true;
+      $('#qfb').textContent=''; $('#qfb').className='feedback';
+      $('#qnext').hidden = true;
+      const box = $('#qchoices'); box.innerHTML='';
+      nums.forEach(n=>{
+        const b = document.createElement('button'); b.className='choice'; b.textContent=n; b.style.textAlign='center'; b.style.fontSize='22px'; b.style.fontWeight='800';
+        b.onclick = () => {
+          if(n === target){
+            S.presencePassed[i] = true; save(); paint(); send('presence', true);
+            $('#modal').classList.remove('on'); inQuiz = false; lastT = null;
+            toast('좋아요! 계속 봐요 ▶');
+            try{ player.playVideo(); }catch(e){}
+            checkComplete();
+          } else {
+            b.classList.add('wrong'); b.disabled = true;
+            $('#qfb').className='feedback bad'; $('#qfb').textContent = `숫자 ${target}을(를) 찾아 눌러요!`;
+          }
+        };
+        box.appendChild(b);
+      });
+      $('#modal').classList.add('on');
+    }
+    function ensurePresenceTimes(){
+      if(!PN || !duration || (S.presenceTimes && S.presenceTimes.length === PN)) return;
+      // 영상의 15%~85% 구간을 PN칸으로 나눠 칸마다 랜덤 한 지점
+      const a = duration*0.15, b = duration*0.85, w = (b-a)/PN;
+      S.presenceTimes = []; S.presencePassed = {};
+      for(let i=0;i<PN;i++) S.presenceTimes.push(Math.round(a + w*i + w*(0.15 + Math.random()*0.7)));
+      save();
+    }
+
     $('#qnext').onclick = () => {
       $('#modal').classList.remove('on'); inQuiz = false;
       lastT = null;
@@ -295,7 +341,7 @@
     function tick(){
       if(!player || !player.getCurrentTime) return;
       const t = player.getCurrentTime(); const state = player.getPlayerState();
-      if(!duration){ duration = player.getDuration() || 0; }
+      if(!duration){ duration = player.getDuration() || 0; ensurePresenceTimes(); }
       const wall = Date.now();
 
       // 앞으로 건너뛰기 막기
@@ -317,6 +363,11 @@
             openQuiz(i); break;
           }
         }
+        if(!inQuiz && S.presenceTimes){
+          for(let i=0;i<S.presenceTimes.length;i++){
+            if(!S.presencePassed[i] && t >= S.presenceTimes[i]){ openPresence(i); break; }
+          }
+        }
         S.lastT = t;
         paint();
         if(wall - lastSentAt > 30000) send('progress');
@@ -331,7 +382,7 @@
         videoId: v.youtube,
         playerVars: { rel:0, playsinline:1, modestbranding:1, start: Math.max(0, Math.floor(Math.min(S.lastT, S.maxReached) - 3)) },
         events: {
-          onReady: () => { duration = player.getDuration()||0; paint(); send('start', true); setInterval(tick, 500); },
+          onReady: () => { duration = player.getDuration()||0; ensurePresenceTimes(); paint(); send('start', true); setInterval(tick, 500); },
           onStateChange: e => {
             if(e.data === YT.PlayerState.PAUSED){ save(); send('pause'); }
             if(e.data === YT.PlayerState.ENDED){
