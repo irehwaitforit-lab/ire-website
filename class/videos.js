@@ -6,6 +6,7 @@
  * - classes  : 학생이 고를 학년 목록 (비워 두면 직접 입력)
  * - videos   : 영상 목록
  *     id          : 영상 구분용 짧은 이름 (영문·숫자, 주소에 쓰임 → ?v=u01-basic1)
+ *     course      : 어느 수업(과정) 영상인지 (courses의 id)
  *     unit        : 목록에서 묶어 보여 줄 유닛 이름
  *     title       : 학생과 시트에 보이는 제목
  *     youtube     : 유튜브 영상 ID (youtu.be/여기부분)
@@ -24,36 +25,41 @@ window.LILY_CONFIG = {
   pauseWhenHidden: true,    // 다른 탭·앱으로 가면 영상 자동 일시정지
   presenceChecks: 2,        // 영상 중간 랜덤한 순간에 '자리 확인' 몇 번 띄울지 (0이면 끔)
 
+  // 수업(과정) 목록 — 학생에게는 ?c=수업id 주소를 주면 그 수업 영상만 보여요
+  courses: [
+    { id: "grammar-bridge", title: "예비고1 문법 브릿지", desc: "유닛별 실전 어법 기본편·도전편 풀이" },
+  ],
+
   videos: [
-    { id: "u01-basic1", unit: "Unit 01", title: "Unit 01 기본편 1부 (1~5번)", youtube: "-tBAOEncY-E", checkpoints: [] },
-    { id: "u01-basic2", unit: "Unit 01", title: "Unit 01 기본편 2부 (6~10번)", youtube: "X8e-WOfCcCk", checkpoints: [] },
-    { id: "u01-challenge1", unit: "Unit 01", title: "Unit 01 도전편 1부 (11~14번)", youtube: "IkN5u1Y1AE8", checkpoints: [] },
-    { id: "u01-challenge2", unit: "Unit 01", title: "Unit 01 도전편 2부 (15~18번)", youtube: "nOU5Yu4r0DQ", checkpoints: [] },
-    { id: "u01-challenge3", unit: "Unit 01", title: "Unit 01 도전편 3부 (19~20번)", youtube: "6KrBmGvOs2I", checkpoints: [] },
-    { id: "u02-basic1", unit: "Unit 02", title: "Unit 02 기본편 1부 (1~5번)", youtube: "v-hFBPF2fwU", checkpoints: [] },
-    { id: "u02-basic2", unit: "Unit 02", title: "Unit 02 기본편 2부 (6~10번)", youtube: "2uq7_ex8Rsk", checkpoints: [] },
-    { id: "u02-challenge1", unit: "Unit 02", title: "Unit 02 도전편 1부 (11~14번)", youtube: "ASf_7wcz69Q", checkpoints: [] },
-    { id: "u02-challenge2", unit: "Unit 02", title: "Unit 02 도전편 2부 (15~19번)", youtube: "igcGRoJI1_A", checkpoints: [] },
-    { id: "u02-challenge3", unit: "Unit 02", title: "Unit 02 도전편 3부 (20번)", youtube: "S7qAltL8XrI", checkpoints: [] },
-    { id: "u03-basic1", unit: "Unit 03", title: "Unit 03 기본편 1부 (1~5번)", youtube: "Hs0EGb2V7CI", checkpoints: [] },
-    { id: "u03-basic2", unit: "Unit 03", title: "Unit 03 기본편 2부 (6~10번)", youtube: "kgzYvFBGAKU", checkpoints: [] },
-    { id: "u03-challenge1", unit: "Unit 03", title: "Unit 03 도전편 1부 (11~16번)", youtube: "Z1voJGk3y6M", checkpoints: [] },
-    { id: "u03-challenge2", unit: "Unit 03", title: "Unit 03 도전편 2부 (17~20번)", youtube: "aY4FZ10UDe0", checkpoints: [] },
-    { id: "u04-basic1", unit: "Unit 04", title: "Unit 04 기본편 1부 (1~5번)", youtube: "wSf5pUWLGX8", checkpoints: [] },
-    { id: "u04-basic2", unit: "Unit 04", title: "Unit 04 기본편 2부 (6~10번)", youtube: "Vwd15TrkrO4", checkpoints: [] },
-    { id: "u04-challenge1", unit: "Unit 04", title: "Unit 04 도전편 1부 (11~16번)", youtube: "lyjKfVd-yCc", checkpoints: [] },
-    { id: "u04-challenge2", unit: "Unit 04", title: "Unit 04 도전편 2부 (17~20번)", youtube: "ydZW0R2lU5k", checkpoints: [] },
-    { id: "u05-basic1", unit: "Unit 05", title: "Unit 05 기본편 1부 (1~5번)", youtube: "4IqApfqUZ3w", checkpoints: [] },
-    { id: "u05-basic2", unit: "Unit 05", title: "Unit 05 기본편 2부 (6~10번)", youtube: "qDcWxPJ9lBo", checkpoints: [] },
-    { id: "u05-challenge1", unit: "Unit 05", title: "Unit 05 도전편 1부 (11~16번)", youtube: "fhTzGZMc-MA", checkpoints: [] },
-    { id: "u05-challenge2", unit: "Unit 05", title: "Unit 05 도전편 2부 (17~20번)", youtube: "hdPaX2jLpbo", checkpoints: [] },
-    { id: "u06-basic1", unit: "Unit 06", title: "Unit 06 기본편 1부 (1~5번)", youtube: "PRfMWpwh_FQ", checkpoints: [] },
-    { id: "u06-basic2", unit: "Unit 06", title: "Unit 06 기본편 2부 (6~10번)", youtube: "-48vVrto_RU", checkpoints: [] },
-    { id: "u06-challenge1", unit: "Unit 06", title: "Unit 06 도전편 1부 (11~16번)", youtube: "eYo8Nl3ZYdg", checkpoints: [] },
-    { id: "u06-challenge2", unit: "Unit 06", title: "Unit 06 도전편 2부 (17~20번)", youtube: "n04QuwL-oh4", checkpoints: [] },
-    { id: "u07-basic1", unit: "Unit 07", title: "Unit 07 기본편 1부 (1~5번)", youtube: "r9az519-a9M", checkpoints: [] },
-    { id: "u07-basic2", unit: "Unit 07", title: "Unit 07 기본편 2부 (6~10번)", youtube: "qIFnMBG5T9E", checkpoints: [] },
-    { id: "u07-challenge1", unit: "Unit 07", title: "Unit 07 도전편 1부 (11~16번)", youtube: "xWckwDGh9gU", checkpoints: [] },
-    { id: "u07-challenge2", unit: "Unit 07", title: "Unit 07 도전편 2부 (17~20번)", youtube: "T73qwGbBXH0", checkpoints: [] },
+    { id: "u01-basic1", course: "grammar-bridge", unit: "Unit 01", title: "Unit 01 기본편 1부 (1~5번)", youtube: "-tBAOEncY-E", checkpoints: [] },
+    { id: "u01-basic2", course: "grammar-bridge", unit: "Unit 01", title: "Unit 01 기본편 2부 (6~10번)", youtube: "X8e-WOfCcCk", checkpoints: [] },
+    { id: "u01-challenge1", course: "grammar-bridge", unit: "Unit 01", title: "Unit 01 도전편 1부 (11~14번)", youtube: "IkN5u1Y1AE8", checkpoints: [] },
+    { id: "u01-challenge2", course: "grammar-bridge", unit: "Unit 01", title: "Unit 01 도전편 2부 (15~18번)", youtube: "nOU5Yu4r0DQ", checkpoints: [] },
+    { id: "u01-challenge3", course: "grammar-bridge", unit: "Unit 01", title: "Unit 01 도전편 3부 (19~20번)", youtube: "6KrBmGvOs2I", checkpoints: [] },
+    { id: "u02-basic1", course: "grammar-bridge", unit: "Unit 02", title: "Unit 02 기본편 1부 (1~5번)", youtube: "v-hFBPF2fwU", checkpoints: [] },
+    { id: "u02-basic2", course: "grammar-bridge", unit: "Unit 02", title: "Unit 02 기본편 2부 (6~10번)", youtube: "2uq7_ex8Rsk", checkpoints: [] },
+    { id: "u02-challenge1", course: "grammar-bridge", unit: "Unit 02", title: "Unit 02 도전편 1부 (11~14번)", youtube: "ASf_7wcz69Q", checkpoints: [] },
+    { id: "u02-challenge2", course: "grammar-bridge", unit: "Unit 02", title: "Unit 02 도전편 2부 (15~19번)", youtube: "igcGRoJI1_A", checkpoints: [] },
+    { id: "u02-challenge3", course: "grammar-bridge", unit: "Unit 02", title: "Unit 02 도전편 3부 (20번)", youtube: "S7qAltL8XrI", checkpoints: [] },
+    { id: "u03-basic1", course: "grammar-bridge", unit: "Unit 03", title: "Unit 03 기본편 1부 (1~5번)", youtube: "Hs0EGb2V7CI", checkpoints: [] },
+    { id: "u03-basic2", course: "grammar-bridge", unit: "Unit 03", title: "Unit 03 기본편 2부 (6~10번)", youtube: "kgzYvFBGAKU", checkpoints: [] },
+    { id: "u03-challenge1", course: "grammar-bridge", unit: "Unit 03", title: "Unit 03 도전편 1부 (11~16번)", youtube: "Z1voJGk3y6M", checkpoints: [] },
+    { id: "u03-challenge2", course: "grammar-bridge", unit: "Unit 03", title: "Unit 03 도전편 2부 (17~20번)", youtube: "aY4FZ10UDe0", checkpoints: [] },
+    { id: "u04-basic1", course: "grammar-bridge", unit: "Unit 04", title: "Unit 04 기본편 1부 (1~5번)", youtube: "wSf5pUWLGX8", checkpoints: [] },
+    { id: "u04-basic2", course: "grammar-bridge", unit: "Unit 04", title: "Unit 04 기본편 2부 (6~10번)", youtube: "Vwd15TrkrO4", checkpoints: [] },
+    { id: "u04-challenge1", course: "grammar-bridge", unit: "Unit 04", title: "Unit 04 도전편 1부 (11~16번)", youtube: "lyjKfVd-yCc", checkpoints: [] },
+    { id: "u04-challenge2", course: "grammar-bridge", unit: "Unit 04", title: "Unit 04 도전편 2부 (17~20번)", youtube: "ydZW0R2lU5k", checkpoints: [] },
+    { id: "u05-basic1", course: "grammar-bridge", unit: "Unit 05", title: "Unit 05 기본편 1부 (1~5번)", youtube: "4IqApfqUZ3w", checkpoints: [] },
+    { id: "u05-basic2", course: "grammar-bridge", unit: "Unit 05", title: "Unit 05 기본편 2부 (6~10번)", youtube: "qDcWxPJ9lBo", checkpoints: [] },
+    { id: "u05-challenge1", course: "grammar-bridge", unit: "Unit 05", title: "Unit 05 도전편 1부 (11~16번)", youtube: "fhTzGZMc-MA", checkpoints: [] },
+    { id: "u05-challenge2", course: "grammar-bridge", unit: "Unit 05", title: "Unit 05 도전편 2부 (17~20번)", youtube: "hdPaX2jLpbo", checkpoints: [] },
+    { id: "u06-basic1", course: "grammar-bridge", unit: "Unit 06", title: "Unit 06 기본편 1부 (1~5번)", youtube: "PRfMWpwh_FQ", checkpoints: [] },
+    { id: "u06-basic2", course: "grammar-bridge", unit: "Unit 06", title: "Unit 06 기본편 2부 (6~10번)", youtube: "-48vVrto_RU", checkpoints: [] },
+    { id: "u06-challenge1", course: "grammar-bridge", unit: "Unit 06", title: "Unit 06 도전편 1부 (11~16번)", youtube: "eYo8Nl3ZYdg", checkpoints: [] },
+    { id: "u06-challenge2", course: "grammar-bridge", unit: "Unit 06", title: "Unit 06 도전편 2부 (17~20번)", youtube: "n04QuwL-oh4", checkpoints: [] },
+    { id: "u07-basic1", course: "grammar-bridge", unit: "Unit 07", title: "Unit 07 기본편 1부 (1~5번)", youtube: "r9az519-a9M", checkpoints: [] },
+    { id: "u07-basic2", course: "grammar-bridge", unit: "Unit 07", title: "Unit 07 기본편 2부 (6~10번)", youtube: "qIFnMBG5T9E", checkpoints: [] },
+    { id: "u07-challenge1", course: "grammar-bridge", unit: "Unit 07", title: "Unit 07 도전편 1부 (11~16번)", youtube: "xWckwDGh9gU", checkpoints: [] },
+    { id: "u07-challenge2", course: "grammar-bridge", unit: "Unit 07", title: "Unit 07 도전편 2부 (17~20번)", youtube: "T73qwGbBXH0", checkpoints: [] },
   ]
 };

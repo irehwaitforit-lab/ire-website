@@ -113,6 +113,9 @@
   const ME_KEY = 'lily:me';
   let me = store.get(ME_KEY);
   const progKey = vid => `lily:p:${me.cls}:${me.name}:${vid}`;
+  const COURSES = (C.courses && C.courses.length) ? C.courses : [{ id: 'all', title: '수업 영상' }];
+  const courseOf = v => COURSES.find(c => c.id === v.course) || COURSES[0];
+  const videosOf = c => C.videos.filter(v => courseOf(v).id === c.id);
 
   function toast(msg, ms){
     const t = $('#toast'); t.textContent = msg; t.classList.add('on');
@@ -154,7 +157,7 @@
   }
 
   // ---------- 2. 영상 목록 ----------
-  function renderList(){
+  function renderList(course){
     const item = v => {
       const p = store.get(progKey(v.id));
       const pct = p ? p.pct||0 : 0;
@@ -163,11 +166,17 @@
       return `<a class="item" href="?v=${encodeURIComponent(v.id)}"><div class="t">${esc(label)}</div>${pill}</a>`;
     };
     const groups = [];
-    C.videos.forEach(v=>{ const g = v.unit || ''; let G = groups.find(x=>x.name===g); if(!G){ G={name:g, vs:[]}; groups.push(G); } G.vs.push(v); });
+    videosOf(course).forEach(v=>{ const g = v.unit || ''; let G = groups.find(x=>x.name===g); if(!G){ G={name:g, vs:[]}; groups.push(G); } G.vs.push(v); });
     const html = groups.map(G => G.name
       ? `<details class="unit" open><summary>${esc(G.name)}</summary><div class="list">${G.vs.map(item).join('')}</div></details>`
       : `<div class="list">${G.vs.map(item).join('')}</div>`).join('');
-    app.innerHTML = `<h1>어떤 영상을 볼까요?</h1><p class="lead">볼 영상을 골라 주세요.</p>${html || '<p class="lead">아직 올라온 영상이 없어요.</p>'}`;
+    const back = COURSES.length > 1 ? '<a class="back" href="./">← 전체 수업</a>' : '';
+    app.innerHTML = `${back}<h1>${esc(course.title)}</h1><p class="lead">${esc(course.desc || '볼 영상을 골라 주세요.')}</p>${html || '<p class="lead">아직 올라온 영상이 없어요.</p>'}`;
+  }
+
+  function renderCourses(){
+    const cards = COURSES.map(c => `<a class="item course" href="?c=${encodeURIComponent(c.id)}"><div class="t">${esc(c.title)}${c.desc ? `<div class="s">${esc(c.desc)}</div>` : ''}</div><span class="pill">영상 ${videosOf(c).length}개</span></a>`).join('');
+    app.innerHTML = `<h1>어떤 수업 영상을 볼까요?</h1><p class="lead">내가 듣는 수업을 골라 주세요.</p><div class="list">${cards}</div>`;
   }
 
   // ---------- 3. 영상 보기 ----------
@@ -201,7 +210,7 @@
     let duration = 0, player = null, lastT = null, lastWall = 0, inQuiz = false, lastSentPct = -1, lastSentAt = 0, hiddenPaused = false;
 
     app.innerHTML = `
-      <a class="back" href="./">← 영상 목록</a>
+      <a class="back" href="./?c=${encodeURIComponent(courseOf(v).id)}">← ${esc(courseOf(v).title)} 목록</a>
       <h2 class="vtitle">${esc(v.title)}</h2>
       <div class="player"><div id="yt"></div></div>
       <div class="stats">
@@ -262,7 +271,7 @@
       if(!force && pct === lastSentPct && now - lastSentAt < 120000) return;
       lastSentPct = pct; lastSentAt = now;
       const q = quizSummary();
-      const body = JSON.stringify({ event, cls: me.cls, name: me.name, videoId: v.id, videoTitle: v.title, percent: pct, complete: S.complete, quizSummary: q.s, quizDetail: q.d });
+      const body = JSON.stringify({ event, cls: me.cls, name: me.name, videoId: v.id, videoTitle: (COURSES.length > 1 || C.courses ? courseOf(v).title + ' · ' : '') + v.title, percent: pct, complete: S.complete, quizSummary: q.s, quizDetail: q.d });
       try{
         if(event === 'leave' && navigator.sendBeacon){ navigator.sendBeacon(C.endpoint, new Blob([body], {type:'text/plain;charset=utf-8'})); return; }
         fetch(C.endpoint, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
@@ -417,10 +426,13 @@
   function route(){
     renderWho();
     if(!me) return renderLogin();
-    const id = new URLSearchParams(location.search).get('v');
+    const q = new URLSearchParams(location.search);
+    const id = q.get('v'), cid = q.get('c');
     const v = id && C.videos.find(x=>x.id===id);
-    if(id && !v){ app.innerHTML = '<div class="card"><h1>영상을 찾을 수 없어요</h1><p class="lead">주소를 다시 확인해 주세요.</p><a class="btn" href="./">영상 목록으로</a></div>'; return; }
-    v ? renderWatch(v) : renderList();
+    const notFound = msg => { app.innerHTML = `<div class="card"><h1>${msg}</h1><p class="lead">주소를 다시 확인해 주세요.</p><a class="btn" href="./">처음으로</a></div>`; };
+    if(id) return v ? renderWatch(v) : notFound('영상을 찾을 수 없어요');
+    if(cid){ const c = COURSES.find(x=>x.id===cid); return c ? renderList(c) : notFound('수업을 찾을 수 없어요'); }
+    COURSES.length === 1 ? renderList(COURSES[0]) : renderCourses();
   }
   route();
 })();
