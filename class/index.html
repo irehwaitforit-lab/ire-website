@@ -201,7 +201,7 @@
         ${C.endpoint ? '' : '<div class="testmode">⚠ 테스트 모드: 기록 주소가 아직 연결되지 않았어요.</div>'}
       </div>
       <div class="complete" id="done">🎉 완료! 선생님께 기록됐어요.</div>
-      <div class="notice">· 처음 보는 구간은 앞으로 건너뛸 수 없어요. 다시 보기(뒤로 가기)는 자유!<br>· 중간에 영상이 갑자기 멈추면 '잘 보고 있어요' 확인을 눌러야 이어서 볼 수 있어요.${C.pauseWhenHidden ? '<br>· 다른 탭이나 앱으로 가면 영상이 잠깐 멈춰요.' : ''}</div>`;
+      <div class="notice">· 필요한 부분만 골라 봐도 돼요. 틀린 문제 풀이 위주로 보세요!<br>· 중간에 영상이 갑자기 멈추면 '잘 보고 있어요' 확인을 눌러야 이어서 볼 수 있어요.${C.pauseWhenHidden ? '<br>· 다른 탭이나 앱으로 가면 영상이 잠깐 멈춰요.' : ''}</div>`;
 
     function pctNow(){
       if(!duration) return S.pct;
@@ -344,15 +344,12 @@
       if(!duration){ duration = player.getDuration() || 0; ensurePresenceTimes(); }
       const wall = Date.now();
 
-      // 앞으로 건너뛰기 막기
-      if(t > S.maxReached + 2 && (lastT === null || t - lastT > ((wall-lastWall)/1000)*(player.getPlaybackRate()||1) + 1.5)){
-        player.seekTo(S.maxReached, true); lastT = S.maxReached; lastWall = wall;
-        toast('처음 보는 구간은 건너뛸 수 없어요 🙅');
-        return;
-      }
+      // 실제로 재생된 구간인지 (건너뛴 구간은 시청으로 안 침)
+      const allowed = ((wall-lastWall)/1000)*(player.getPlaybackRate()||1) + 1.5;
+      const natural = lastT !== null && t >= lastT && t - lastT <= allowed;
 
       if(state === YT.PlayerState.PLAYING && !inQuiz){
-        if(lastT !== null && t >= lastT){
+        if(natural){
           for(let s=Math.floor(lastT); s<=Math.floor(t); s++) watched[s] = true;
           if(t > S.maxReached) S.maxReached = t;
         }
@@ -365,7 +362,7 @@
         }
         if(!inQuiz && S.presenceTimes){
           for(let i=0;i<S.presenceTimes.length;i++){
-            if(!S.presencePassed[i] && t >= S.presenceTimes[i]){ openPresence(i); break; }
+            if(!S.presencePassed[i] && natural && lastT < S.presenceTimes[i] && t >= S.presenceTimes[i]){ openPresence(i); break; }
           }
         }
         S.lastT = t;
@@ -380,7 +377,7 @@
     loadYT(()=>{
       player = new YT.Player('yt', {
         videoId: v.youtube,
-        playerVars: { rel:0, playsinline:1, modestbranding:1, start: Math.max(0, Math.floor(Math.min(S.lastT, S.maxReached) - 3)) },
+        playerVars: { rel:0, playsinline:1, modestbranding:1, start: Math.max(0, Math.floor(S.lastT - 3)) },
         events: {
           onReady: () => { duration = player.getDuration()||0; ensurePresenceTimes(); paint(); send('start', true); setInterval(tick, 500); },
           onStateChange: e => {
