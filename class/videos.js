@@ -5,7 +5,8 @@
  * - endpoint : 시청 기록을 받는 구글 Apps Script 주소
  * - classes  : 학생이 고를 학년 목록 (비워 두면 직접 입력)
  * - videos   : 영상 목록
- *     id          : 영상 구분용 짧은 이름 (영문·숫자, 주소에 쓰임 → ?v=unit01-basic)
+ *     id          : 영상 구분용 짧은 이름 (영문·숫자, 주소에 쓰임 → ?v=u01-basic1)
+ *     unit        : 목록에서 묶어 보여 줄 유닛 이름
  *     title       : 학생과 시트에 보이는 제목
  *     youtube     : 유튜브 영상 ID (youtu.be/여기부분)
  *     checkpoints : (선택) 정해진 시간에 낼 확인 문제 — 안 쓰면 [] 로 두기
@@ -24,11 +25,19 @@ window.LILY_CONFIG = {
   presenceChecks: 2,        // 영상 중간 랜덤한 순간에 '자리 확인' 몇 번 띄울지 (0이면 끔)
 
   videos: [
-    {
-      id: "sample",
-      title: "샘플 영상 (테스트용)",
-      youtube: "M7lc1UVf-VE",
-      checkpoints: []
-    }
+    { id: "u01-basic1", unit: "Unit 01", title: "Unit 01 기본편 1부 (1~5번)", youtube: "-tBAOEncY-E", checkpoints: [] },
+    { id: "u01-basic2", unit: "Unit 01", title: "Unit 01 기본편 2부 (6~10번)", youtube: "X8e-WOfCcCk", checkpoints: [] },
+    { id: "u01-challenge1", unit: "Unit 01", title: "Unit 01 도전편 1부 (11~14번)", youtube: "IkN5u1Y1AE8", checkpoints: [] },
+    { id: "u01-challenge2", unit: "Unit 01", title: "Unit 01 도전편 2부 (15~18번)", youtube: "nOU5Yu4r0DQ", checkpoints: [] },
+    { id: "u01-challenge3", unit: "Unit 01", title: "Unit 01 도전편 3부 (19~20번)", youtube: "6KrBmGvOs2I", checkpoints: [] },
+    { id: "u02-basic1", unit: "Unit 02", title: "Unit 02 기본편 1부 (1~5번)", youtube: "v-hFBPF2fwU", checkpoints: [] },
+    { id: "u02-basic2", unit: "Unit 02", title: "Unit 02 기본편 2부 (6~10번)", youtube: "2uq7_ex8Rsk", checkpoints: [] },
+    { id: "u02-challenge1", unit: "Unit 02", title: "Unit 02 도전편 1부 (11~14번)", youtube: "ASf_7wcz69Q", checkpoints: [] },
+    { id: "u02-challenge2", unit: "Unit 02", title: "Unit 02 도전편 2부 (15~19번)", youtube: "igcGRoJI1_A", checkpoints: [] },
+    { id: "u02-challenge3", unit: "Unit 02", title: "Unit 02 도전편 3부 (20번)", youtube: "S7qAltL8XrI", checkpoints: [] },
+    { id: "u03-basic1", unit: "Unit 03", title: "Unit 03 기본편 1부 (1~5번)", youtube: "Hs0EGb2V7CI", checkpoints: [] },
+    { id: "u03-basic2", unit: "Unit 03", title: "Unit 03 기본편 2부 (6~10번)", youtube: "kgzYvFBGAKU", checkpoints: [] },
+    { id: "u03-challenge1", unit: "Unit 03", title: "Unit 03 도전편 1부 (11~16번)", youtube: "Z1voJGk3y6M", checkpoints: [] },
+    { id: "u03-challenge2", unit: "Unit 03", title: "Unit 03 도전편 2부 (17~20번)", youtube: "aY4FZ10UDe0", checkpoints: [] },
   ]
 };

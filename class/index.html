@@ -38,6 +38,10 @@
   .item .s{font-size:13px;color:var(--sub);margin-top:2px;font-weight:500}
   .pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#f1efe8;color:var(--sub);white-space:nowrap}
   .pill.done{background:var(--accent-soft);color:var(--accent)}
+  .unit{margin-bottom:14px}
+  .unit summary{cursor:pointer;font-weight:800;font-size:17px;padding:8px 2px;list-style:none}
+  .unit summary::before{content:'▸ ';color:var(--accent)}
+  .unit[open] summary::before{content:'▾ '}
   .player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
   .player>div,.player iframe{position:absolute;inset:0;width:100%;height:100%}
   .back{display:inline-block;color:var(--sub);text-decoration:none;font-size:14px;margin-bottom:10px}
@@ -151,13 +155,19 @@
 
   // ---------- 2. 영상 목록 ----------
   function renderList(){
-    const items = C.videos.map(v=>{
+    const item = v => {
       const p = store.get(progKey(v.id));
       const pct = p ? p.pct||0 : 0;
       const pill = p && p.complete ? '<span class="pill done">✅ 완료</span>' : pct ? `<span class="pill">${pct}%</span>` : '<span class="pill">안 봄</span>';
-      return `<a class="item" href="?v=${encodeURIComponent(v.id)}"><div class="t">${esc(v.title)}</div>${pill}</a>`;
-    }).join('');
-    app.innerHTML = `<h1>어떤 영상을 볼까요?</h1><p class="lead">끝까지 보고 중간 확인까지 눌러야 <b>완료</b>로 기록돼요.</p><div class="list">${items || '<p class="lead">아직 올라온 영상이 없어요.</p>'}</div>`;
+      const label = v.unit && v.title.startsWith(v.unit) ? v.title.slice(v.unit.length).trim() : v.title;
+      return `<a class="item" href="?v=${encodeURIComponent(v.id)}"><div class="t">${esc(label)}</div>${pill}</a>`;
+    };
+    const groups = [];
+    C.videos.forEach(v=>{ const g = v.unit || ''; let G = groups.find(x=>x.name===g); if(!G){ G={name:g, vs:[]}; groups.push(G); } G.vs.push(v); });
+    const html = groups.map(G => G.name
+      ? `<details class="unit" open><summary>${esc(G.name)}</summary><div class="list">${G.vs.map(item).join('')}</div></details>`
+      : `<div class="list">${G.vs.map(item).join('')}</div>`).join('');
+    app.innerHTML = `<h1>어떤 영상을 볼까요?</h1><p class="lead">볼 영상을 골라 주세요.</p>${html || '<p class="lead">아직 올라온 영상이 없어요.</p>'}`;
   }
 
   // ---------- 3. 영상 보기 ----------
