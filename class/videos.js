@@ -7,7 +7,7 @@
  * - videos   : 영상 목록
  *     id          : 영상 구분용 짧은 이름 (영문·숫자, 주소에 쓰임 → ?v=u01-basic1)
  *     course      : 어느 수업(과정) 영상인지 (courses의 id)
- *     unit        : 목록에서 묶어 보여 줄 유닛 이름
+ *     unit        : 목록에서 묶어 보여 줄 묶음 이름 (내신대비는 "중2 1세트"처럼)
  *     title       : 학생과 시트에 보이는 제목
  *     youtube     : 유튜브 영상 ID (youtu.be/여기부분)
  *     checkpoints : (선택) 정해진 시간에 낼 확인 문제 — 안 쓰면 [] 로 두기
@@ -28,7 +28,7 @@ window.LILY_CONFIG = {
   // 수업(과정) 목록 — 학생에게는 ?c=수업id 주소를 주면 그 수업 영상만 보여요
   courses: [
     { id: "grammar-bridge", title: "예비고1 문법 브릿지", desc: "유닛별 실전 어법 기본편·도전편 풀이" },
-    { id: "naesin", title: "내신대비", desc: "" },
+    { id: "naesin", title: "내신대비", desc: "", groups: ["중2 1세트", "중2 2세트"] },
     { id: "spectrum", title: "스펙트럼", desc: "" },
   ],
 
