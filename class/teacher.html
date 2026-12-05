@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>선생님 전용 · 시청 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--bg:#f7f4ec;--card:#fff;--ink:#1f2a44;--sub:#6b7280;--line:#e6e0d2;--accent:#2f6b4f;--accent-soft:#e3f0e8;--hl:#ffe680;--bad:#c2410c;--warn:#b7791f;--warn-soft:#fdf3dc}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 14px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .brand span{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  h1{font-size:20px;margin:0 0 6px}
+  p.lead{color:var(--sub);margin:0 0 16px;line-height:1.6;font-size:15px}
+  input,select{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:12px 18px;background:var(--accent);color:#fff;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--sub);border:1px solid var(--line);font-size:13px;padding:7px 11px;font-weight:600}
+  .btn:disabled{opacity:.5;cursor:default}
+  .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1em}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+  .tab{white-space:nowrap;font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab small{font-weight:600;opacity:.75;margin-left:4px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  .tools input{flex:1;min-width:140px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .seg button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;padding:10px 12px;color:var(--sub);cursor:pointer}
+  .seg button.on{background:var(--accent-soft);color:var(--accent)}
+  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .sum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .sum b{display:block;font-size:22px}
+  .sum span{font-size:12px;color:var(--sub)}
+  .grp{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .grp>summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:center;gap:10px}
+  .grp>summary::-webkit-details-marker{display:none}
+  .grp>summary .nm{flex:1;font-weight:800;font-size:16px}
+  .grp>summary .nm small{font-weight:600;color:var(--sub);font-size:13px;margin-left:6px}
+  .pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#f1efe8;color:var(--sub);white-space:nowrap}
+  .pill.ok{background:var(--accent-soft);color:var(--accent)}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .rows{border-top:1px solid var(--line)}
+  .r{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 10px;padding:10px 15px;border-bottom:1px solid #f0ece2;font-size:14px}
+  .r:last-child{border-bottom:0}
+  .r .t{font-weight:600;line-height:1.4}
+  .r .m{grid-column:1/-1;font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px}
+  .bar{height:8px;background:#ece7da;border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--accent)}
+  .pct{text-align:right;font-weight:800}
+  .pct.done{color:var(--accent)}
+  .empty{color:var(--sub);text-align:center;padding:30px 10px;font-size:15px}
+  .foot{color:var(--sub);font-size:12px;margin-top:18px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span>Lily쌤</span> 시청 현황</div>
+    <div id="hdr" hidden><button class="btn ghost" id="reload">새로고침</button> <button class="btn ghost" id="logout">나가기</button></div>
+  </header>
+
+  <section id="login" class="card">
+    <h1>선생님 전용 화면</h1>
+    <p class="lead">비밀번호를 입력하면 반별로 학생들의 영상 시청 현황을 볼 수 있어요.</p>
+    <form id="lf">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" style="width:100%">
+      <button class="btn" style="width:100%;margin-top:12px" id="go">들어가기</button>
+    </form>
+    <div class="err" id="lerr"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div class="sum" id="sum"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="이름 검색">
+      <select id="grade"><option value="">전체 학년</option></select>
+      <div class="seg"><button data-v="student" class="on">학생별</button><button data-v="video">영상별</button></div>
+    </div>
+    <div id="list"></div>
+    <div class="foot" id="foot"></div>
+  </section>
+</div>
+
+<script>document.write('<script src="videos.js?t=' + Date.now() + '"><\/script>');</script>
+<script>
+(function(){
+  const C = window.LILY_CONFIG;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const KEY = 'lily_teacher_pw';
+  const courses = C.courses;
+  const totalOf = id => C.videos.filter(v => v.course === id).length;
+  const order = {}; C.videos.forEach((v,i) => { order[(courses.find(c=>c.id===v.course)||{}).title + ' · ' + v.title] = i; });
+  let rows = [], at = '', cur = courses[0].id, view = 'student';
+
+  function courseOfRow(video){
+    for(const c of courses){ if(video.indexOf(c.title + ' · ') === 0) return c.id; }
+    if(/^Unit \d/.test(video)) return 'grammar-bridge';
+    return null;
+  }
+  function shortTitle(video){ const i = video.indexOf(' · '); return i >= 0 ? video.slice(i + 3) : video; }
+  function vorder(video){ const o = order[video]; if(o != null) return o; const g = order['예비고1 문법 브릿지 · ' + video]; return g != null ? g : 9999; }
+
+  async function load(pw){
+    const res = await fetch(C.endpoint, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'admin', key: pw }) });
+    return res.json();
+  }
+
+  async function enter(pw, silent){
+    $('#go').disabled = true; $('#lerr').textContent = silent ? '' : '불러오는 중…';
+    try{
+      const d = await load(pw);
+      if(!d.ok){
+        sessionStorage.removeItem(KEY);
+        $('#lerr').textContent = d.error === 'locked' ? '비밀번호를 너무 많이 틀렸어요. 10분 뒤에 다시 해 주세요.'
+          : d.error === 'closed' ? '지금은 선생님 화면이 닫혀 있어요.' : '비밀번호가 맞지 않아요.';
+        $('#login').hidden = false; $('#app').hidden = true; $('#hdr').hidden = true;
+        return;
+      }
+      sessionStorage.setItem(KEY, pw);
+      rows = d.rows.map(r => ({ grade:r[0], name:r[1], video:r[2], pct:r[3], done:!!r[4], pres:r[5], first:r[6], last:r[7], visits:r[8], course: courseOfRow(r[2]) }));
+      at = d.at;
+      $('#login').hidden = true; $('#app').hidden = false; $('#hdr').hidden = false; $('#lerr').textContent = '';
+      fillGrades(); render();
+    }catch(e){
+      $('#lerr').textContent = '불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.';
+    }finally{ $('#go').disabled = false; }
+  }
+
+  function fillGrades(){
+    const g = $('#grade'), v = g.value;
+    const set = [...new Set(rows.map(r => r.grade))].sort();
+    g.innerHTML = '<option value="">전체 학년</option>' + set.map(x => `<option>${esc(x)}</option>`).join('');
+    g.value = set.includes(v) ? v : '';
+  }
+
+  function render(){
+    $('#tabs').innerHTML = courses.map(c => {
+      const n = new Set(rows.filter(r => r.course === c.id).map(r => r.grade + '|' + r.name)).size;
+      return `<button class="tab ${c.id===cur?'on':''}" data-c="${c.id}">${esc(c.title)}<small>${n}명</small></button>`;
+    }).join('');
+    const q = $('#q').value.trim(), gr = $('#grade').value;
+    const rs = rows.filter(r => r.course === cur && (!gr || r.grade === gr) && (!q || r.name.includes(q)));
+    const total = totalOf(cur);
+    const students = new Set(rs.map(r => r.grade + '|' + r.name));
+    const doneCnt = rs.filter(r => r.done).length;
+    $('#sum').innerHTML = `<div><b>${students.size}</b><span>본 학생</span></div><div><b>${rs.length}</b><span>시청 기록</span></div><div><b>${doneCnt}</b><span>완료한 영상</span></div>`;
+
+    if(!rs.length){ $('#list').innerHTML = '<div class="empty">아직 이 반 시청 기록이 없어요.</div>'; }
+    else if(view === 'student'){
+      const by = {};
+      rs.forEach(r => { (by[r.grade + '|' + r.name] = by[r.grade + '|' + r.name] || []).push(r); });
+      const keys = Object.keys(by).sort((a,b) => a.localeCompare(b, 'ko'));
+      $('#list').innerHTML = keys.map(k => {
+        const list = by[k].sort((a,b) => vorder(a.video) - vorder(b.video));
+        const [g, n] = k.split('|');
+        const d = list.filter(r => r.done).length;
+        const lastSeen = list.map(r => r.last).sort().pop();
+        return `<details class="grp"><summary><span class="nm">${esc(n)}<small>${esc(g)}</small></span>
+          <span class="pill ${d? 'ok':''}">완료 ${d}${total?' / '+total:''}</span><span class="pill">본 영상 ${list.length}</span></summary>
+          <div class="rows">${list.map(r => rowHtml(shortTitle(r.video), r)).join('')}
+          <div class="r"><div class="m">마지막 접속 ${esc(lastSeen||'-')}</div></div></div></details>`;
+      }).join('');
+    } else {
+      const by = {};
+      rs.forEach(r => { (by[r.video] = by[r.video] || []).push(r); });
+      const keys = Object.keys(by).sort((a,b) => vorder(a) - vorder(b));
+      $('#list').innerHTML = keys.map(k => {
+        const list = by[k].sort((a,b) => a.name.localeCompare(b.name, 'ko'));
+        const d = list.filter(r => r.done).length;
+        return `<details class="grp"><summary><span class="nm">${esc(shortTitle(k))}</span>
+          <span class="pill ${d?'ok':''}">완료 ${d}</span><span class="pill">${list.length}명</span></summary>
+          <div class="rows">${list.map(r => rowHtml(r.name + ' (' + r.grade + ')', r)).join('')}</div></details>`;
+      }).join('');
+    }
+    $('#foot').innerHTML = `${esc(at)} 기준 · 완료 = 영상의 ${C.completePercent || 90}% 이상 시청 + 자리 확인 통과<br>건너뛴 구간은 시청률에 들어가지 않아요.`;
+  }
+
+  function rowHtml(label, r){
+    const presOk = /(\d+)\/(\d+)/.exec(r.pres || '');
+    const presCls = presOk && presOk[1] === presOk[2] ? 'ok' : (presOk && presOk[1] === '0' && r.pct >= 30 ? 'warn' : '');
+    return `<div class="r"><div><div class="t">${esc(label)}</div><div class="bar"><i style="width:${Math.min(100, r.pct)}%"></i></div></div>
+      <div class="pct ${r.done?'done':''}">${r.done ? '✅ ' : ''}${r.pct}%</div>
+      <div class="m">${r.pres ? `<span class="pill ${presCls}">${esc(r.pres)}</span>` : ''}<span>처음 ${esc(r.first)}</span><span>최근 ${esc(r.last)}</span><span>접속 ${r.visits}회</span></div></div>`;
+  }
+
+  $('#lf').addEventListener('submit', e => { e.preventDefault(); const pw = $('#pw').value.trim(); if(pw) enter(pw); });
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if(b){ cur = b.dataset.c; render(); } });
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.v; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); render();
+  }));
+  $('#q').addEventListener('input', render);
+  $('#grade').addEventListener('change', render);
+  $('#reload').addEventListener('click', () => { const pw = sessionStorage.getItem(KEY); if(pw) enter(pw, true); });
+  $('#logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); rows = []; $('#pw').value=''; $('#app').hidden = true; $('#hdr').hidden = true; $('#login').hidden = false; });
+
+  const saved = sessionStorage.getItem(KEY);
+  if(saved) enter(saved, true);
+})();
+</script>
+</body>
+</html>
