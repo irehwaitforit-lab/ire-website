@@ -170,7 +170,7 @@
     const groups = (course.groups || []).map(name => ({ name, vs: [] }));
     videosOf(course).forEach(v=>{ const g = v.unit || ''; let G = groups.find(x=>x.name===g); if(!G){ G={name:g, vs:[]}; groups.push(G); } G.vs.push(v); });
     const html = groups.map(G => G.name
-      ? `<details class="unit" open><summary>${esc(G.name)}</summary><div class="list">${G.vs.length ? G.vs.map(item).join('') : '<div class="item empty"><div class="t s">영상 준비 중이에요</div></div>'}</div></details>`
+      ? `<details class="unit"><summary>${esc(G.name)}</summary><div class="list">${G.vs.length ? G.vs.map(item).join('') : '<div class="item empty"><div class="t s">영상 준비 중이에요</div></div>'}</div></details>`
       : `<div class="list">${G.vs.map(item).join('')}</div>`).join('');
     const back = COURSES.length > 1 ? '<a class="back" href="./">← 전체 수업</a>' : '';
     app.innerHTML = `${back}<h1>${esc(course.title)}</h1><p class="lead">${esc(course.desc || '볼 영상을 골라 주세요.')}</p>${html || '<p class="lead">아직 올라온 영상이 없어요.</p>'}`;
