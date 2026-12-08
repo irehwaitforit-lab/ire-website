@@ -75,6 +75,27 @@
   .feedback.bad{color:var(--bad)} .feedback.good{color:var(--accent);font-weight:700}
   .testmode{font-size:12px;color:var(--bad);margin-top:8px}
   footer{margin-top:28px;text-align:center;font-size:12px;color:#a8a29e}
+  /* ---------- 표지 ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:22px;padding:30px 24px 28px;margin-bottom:18px;color:#fff;
+    background:radial-gradient(circle at 85% 20%,rgba(255,230,128,.35),transparent 40%),linear-gradient(135deg,#2f6b4f 0%,#24543e 55%,#1f2a44 100%)}
+  .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.2px);background-size:16px 16px;pointer-events:none}
+  .hero .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px;margin-bottom:12px}
+  .hero h2{font-size:30px;line-height:1.25;margin:0 0 10px;letter-spacing:-.03em;font-weight:900}
+  .hero h2 em{font-style:normal;color:#1f2a44;background:var(--hl);padding:0 6px;border-radius:6px}
+  .hero p{margin:0;font-size:15px;line-height:1.6;opacity:.9;max-width:60%}
+  .hero svg{position:absolute;right:14px;bottom:10px;width:150px;height:auto;z-index:1}
+  .hero>*{position:relative;z-index:2}
+  .hero>svg{z-index:1}
+  @media(max-width:560px){.hero{padding:24px 18px 110px}.hero h2{font-size:25px}.hero p{max-width:100%}.hero svg{width:120px;right:10px;bottom:8px}}
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .ccard{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .15s,box-shadow .15s,border-color .15s}
+  .ccard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,42,68,.08);border-color:var(--c)}
+  .ccard .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--cs)}
+  .ccard .tt{flex:1;min-width:0}
+  .ccard .tt b{display:block;font-size:16px;letter-spacing:-.02em}
+  .ccard .tt small{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.4}
+  .ccard .cnt{font-size:12px;font-weight:800;color:var(--c);background:var(--cs);padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .sec-title{font-size:18px;font-weight:800;margin:4px 2px 12px;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -133,12 +154,24 @@
     $('#logout').onclick = () => { if(confirm('학년/이름을 바꿀까요?')){ store.del(ME_KEY); me=null; location.href = location.pathname + location.search; } };
   }
 
+  const HERO_SVG = `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <rect x="18" y="38" width="96" height="70" rx="10" fill="#fff" opacity=".95" transform="rotate(-8 66 73)"/>
+      <rect x="30" y="30" width="96" height="70" rx="10" fill="#fff7d1" transform="rotate(4 78 65)"/>
+      <g transform="rotate(4 78 65)"><line x1="44" y1="50" x2="100" y2="50" stroke="#e6dcb5" stroke-width="3" stroke-linecap="round"/><line x1="44" y1="62" x2="92" y2="62" stroke="#e6dcb5" stroke-width="3" stroke-linecap="round"/><line x1="44" y1="74" x2="84" y2="74" stroke="#e6dcb5" stroke-width="3" stroke-linecap="round"/></g>
+      <circle cx="118" cy="82" r="26" fill="#ffe680"/><path d="M111 70 L131 82 L111 94 Z" fill="#1f2a44"/>
+      <path d="M140 22 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffe680"/><path d="M28 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff" opacity=".8"/>
+    </svg>`;
+  function hero(sub){
+    return `<section class="hero"><span class="kicker">LILY'S CLASS</span><h2><em>Lily쌤</em> 수업 영상</h2><p>${sub}</p>${HERO_SVG}</section>`;
+  }
+  const PALETTE = [['#2f6b4f','#e3f0e8','📘'],['#c2410c','#fdeee6','🔥'],['#7c3aed','#efe9fd','🎯'],['#0e7490','#e0f3f7','✏️'],['#b7791f','#fdf3dc','🌍'],['#be185d','#fce7f1','⭐']];
+
   // ---------- 1. 학년·이름 입력 ----------
   function renderLogin(){
     const clsField = (C.classes && C.classes.length)
       ? `<select id="cls"><option value="">학년을 골라 주세요</option>${C.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select>`
       : `<input id="cls" placeholder="예) 중2" autocomplete="off">`;
-    app.innerHTML = `
+    app.innerHTML = hero('놓친 수업도, 헷갈린 문제도 언제든 다시.<br>틀린 문제부터 골라 보면 돼요!') + `
       <div class="card">
         <h1>반가워요! 👋</h1>
         <p class="lead">영상을 보기 전에 학년과 이름을 적어 주세요.<br>누가 어디까지 봤는지 선생님께 기록이 남아요.</p>
@@ -177,8 +210,9 @@
   }
 
   function renderCourses(){
-    const cards = COURSES.map(c => `<a class="item course" href="?c=${encodeURIComponent(c.id)}"><div class="t">${esc(c.title)}${c.desc ? `<div class="s">${esc(c.desc)}</div>` : ''}</div><span class="pill">영상 ${videosOf(c).length}개</span></a>`).join('');
-    app.innerHTML = `<h1>어떤 수업 영상을 볼까요?</h1><p class="lead">내가 듣는 수업을 골라 주세요.</p><div class="list">${cards}</div>`;
+    const cards = COURSES.map((c,i) => { const [col, soft, ic] = PALETTE[i % PALETTE.length]; const n = videosOf(c).length;
+      return `<a class="ccard" style="--c:${col};--cs:${soft}" href="?c=${encodeURIComponent(c.id)}"><span class="ic">${ic}</span><span class="tt"><b>${esc(c.title)}</b>${c.desc ? `<small>${esc(c.desc)}</small>` : ''}</span><span class="cnt">${n ? '영상 ' + n + '개' : '준비 중'}</span></a>`; }).join('');
+    app.innerHTML = hero(`${esc(me ? me.name : '')}${me ? ', ' : ''}오늘도 한 편만 보고 가요 🙌`) + `<div class="sec-title">어떤 수업 영상을 볼까요?</div><div class="courses">${cards}</div>`;
   }
 
   // ---------- 3. 영상 보기 ----------
