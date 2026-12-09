@@ -32,6 +32,7 @@ window.LILY_CONFIG = {
     { id: "naesin", title: "내신대비", desc: "", groups: ["중2 1세트", "중2 2세트", "악독한 중2 1세트", "악독한 중2 2세트"] },
     { id: "spectrum", title: "스펙트럼", desc: "", groups: ["통합사회1 01번 지문", "통합사회1 02번 지문", "통합사회1 03번 지문", "통합사회1 04번 지문", "통합사회1 05번 지문", "통합사회1 06번 지문", "통합사회1 07번 지문", "통합사회1 08번 지문", "통합사회1 09번 지문", "통합사회1 10번 지문", "통합사회1 11번 지문", "통합사회1 12번 지문"] },
     { id: "special", title: "특강", desc: "예비고1 내신킬러 문법 10회 완성 해설 (틀린 것 모두 고르기)", groups: ["내신킬러 01회 수일치", "내신킬러 02회 시제와 태", "내신킬러 03회 준동사 ① to부정사·동명사", "내신킬러 04회 준동사 ② 분사·분사구문", "내신킬러 05회 관계대명사", "내신킬러 06회 관계부사·복합관계사", "내신킬러 07회 접속사와 병렬", "내신킬러 08회 가정법과 조동사", "내신킬러 09회 형용사·부사·비교·대명사", "내신킬러 10회 특수구문 + 종합"] },
+    { id: "iktosseu", title: "읽토쓰", desc: "지문별 구문독해 — 끊어 읽고 바로 해석 (W워크북은 워크북 지문)", groups: ["Vol.7"] },
   ],
 
   videos: [
@@ -254,5 +255,31 @@ window.LILY_CONFIG = {
     { id: "s1-12-2", course: "spectrum", unit: "통합사회1 12번 지문", title: "통합사회1 12번 지문 2문단 독해", youtube: "5FOVJurog6A", checkpoints: [] },
     { id: "s1-12-3", course: "spectrum", unit: "통합사회1 12번 지문", title: "통합사회1 12번 지문 3문단 독해", youtube: "996zUraryzs", checkpoints: [] },
     { id: "s1-12-4", course: "spectrum", unit: "통합사회1 12번 지문", title: "통합사회1 12번 지문 4문단 독해", youtube: "MxHP9R3GskQ", checkpoints: [] },
+
+    // 읽토쓰 Vol.7 구문독해 (1~12번 본책, 13~24번 W워크북)
+    { id: "ik7-01", course: "iktosseu", unit: "Vol.7", title: "Vol.7 01번 의지만으로 습관이 바뀔까?", youtube: "0mhbOM6SoVg", checkpoints: [] },
+    { id: "ik7-02", course: "iktosseu", unit: "Vol.7", title: "Vol.7 02번 사람 말고 환경을 바꿔라", youtube: "4rzs_vKtsHM", checkpoints: [] },
+    { id: "ik7-03", course: "iktosseu", unit: "Vol.7", title: "Vol.7 03번 광고에도 착한 일이 있다", youtube: "IKhR8tva87M", checkpoints: [] },
+    { id: "ik7-04", course: "iktosseu", unit: "Vol.7", title: "Vol.7 04번 광고는 기분을 판다", youtube: "AVU3vy0_enQ", checkpoints: [] },
+    { id: "ik7-05", course: "iktosseu", unit: "Vol.7", title: "Vol.7 05번 편해질수록 실력은 사라진다", youtube: "dP5NUdfLEvg", checkpoints: [] },
+    { id: "ik7-06", course: "iktosseu", unit: "Vol.7", title: "Vol.7 06번 새 기술은 공평할까", youtube: "Wh_r3l-fakE", checkpoints: [] },
+    { id: "ik7-07", course: "iktosseu", unit: "Vol.7", title: "Vol.7 07번 분리수거하면 정말 끝일까", youtube: "lckiSIrjCAM", checkpoints: [] },
+    { id: "ik7-08", course: "iktosseu", unit: "Vol.7", title: "Vol.7 08번 재활용은 맨 마지막 순서", youtube: "ryYd6CB-tog", checkpoints: [] },
+    { id: "ik7-09", course: "iktosseu", unit: "Vol.7", title: "Vol.7 09번 예술 평가는 그냥 취향일까", youtube: "_F_OPwwr6ag", checkpoints: [] },
+    { id: "ik7-10", course: "iktosseu", unit: "Vol.7", title: "Vol.7 10번 처음엔 비웃음, 나중엔 걸작", youtube: "yMQNHpAH5F4", checkpoints: [] },
+    { id: "ik7-11", course: "iktosseu", unit: "Vol.7", title: "Vol.7 11번 단어를 알면 더 빨리 보인다", youtube: "csTz_dkCoWQ", checkpoints: [] },
+    { id: "ik7-12", course: "iktosseu", unit: "Vol.7", title: "Vol.7 12번 말이 없어도 생각할 수 있다", youtube: "RQKbhp6zfC0", checkpoints: [] },
+    { id: "ik7-w13", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 13번 굳은 약속이면 습관이 끊길까", youtube: "6Y_c1p2RPY8", checkpoints: [] },
+    { id: "ik7-w14", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 14번 나 말고 방을 바꾸자", youtube: "9aEHoSgsXF4", checkpoints: [] },
+    { id: "ik7-w15", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 15번 광고가 없으면 어떻게 알까", youtube: "hG2VhvT6STs", checkpoints: [] },
+    { id: "ik7-w16", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 16번 운동화 광고가 진짜 파는 것", youtube: "tUakgZcFLCo", checkpoints: [] },
+    { id: "ik7-w17", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 17번 폰이 똑똑해지면 나는 까먹는다", youtube: "99cKoa-b-wA", checkpoints: [] },
+    { id: "ik7-w18", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 18번 새 기술, 누가 먼저 쓸까", youtube: "Jt2O4iTbvhA", checkpoints: [] },
+    { id: "ik7-w19", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 19번 분리수거함에 넣은 그 다음", youtube: "uyUvdODm_nU", checkpoints: [] },
+    { id: "ik7-w20", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 20번 재활용보다 먼저 할 일", youtube: "ylABdro_yKk", checkpoints: [] },
+    { id: "ik7-w21", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 21번 노래 실력, 취향 차이일까", youtube: "BGOEgJMEZZU", checkpoints: [] },
+    { id: "ik7-w22", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 22번 미움받던 건물이 명소가 되다", youtube: "qWYxtDrHa4E", checkpoints: [] },
+    { id: "ik7-w23", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 23번 파란색 단어가 두 개라면", youtube: "YijuasWlJaU", checkpoints: [] },
+    { id: "ik7-w24", course: "iktosseu", unit: "Vol.7", title: "Vol.7 W워크북 24번 말이 없으면 생각도 없을까", youtube: "O3EgYTMf6Iw", checkpoints: [] },
   ]
 };
