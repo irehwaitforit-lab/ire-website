@@ -437,6 +437,7 @@
     loadYT(()=>{
       player = new YT.Player('yt', {
         videoId: v.youtube,
+        host: 'https://www.youtube-nocookie.com', // 로그인 정보를 읽지 않는 재생 (보호자 관리 계정 차단 회피)
         playerVars: { rel:0, playsinline:1, modestbranding:1, start: Math.max(0, Math.floor(S.lastT - 3)) },
         events: {
           onReady: () => { duration = player.getDuration()||0; ensurePresenceTimes(); paint(); send('start', true); setInterval(tick, 500); },
