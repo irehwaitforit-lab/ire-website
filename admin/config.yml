@@ -37,7 +37,6 @@ collections:
                   - { label: "작가 이레", value: "작가 이레" }
                   - { label: "씀씀", value: "씀씀" }
                   - { label: "웨잇포잇", value: "웨잇포잇" }
-                  - { label: "릴리쌤 (예전 글, 첫 화면에 안 보임)", value: "릴리쌤" }
                 default: "웨잇포잇"
               - label: 날짜
                 name: date
