@@ -22,7 +22,7 @@ BASE_PATH = "/ire-website/"
 SITE_NAME = "이레의 기록"
 COLS = [
     ("작가 이레", "작가", "이레", "w-writer", "내 이야기를 쓴다."),
-    ("씀씀", "글쓰기 선생님", "씀씀", "w-ssum", "책을 위한 글쓰기를 함께한다."),
+    ("씀씀", "글쓰기 선생님", "씀씀 <small>(내 이야기가 책이 될까?)</small>", "w-ssum", "책을 위한 글쓰기를 함께한다."),
     ("웨잇포잇", "출판사 대표", "웨잇포잇출판사", "w-press", "쓴 글을 책으로 만든다."),
 ]
 STEP = 5  # 첫 화면 칸마다 처음 보여 주는 글 수 (index.html 의 STEP 과 맞춤)
@@ -188,7 +188,7 @@ def write_post_pages(posts):
     out = ROOT / "posts"
     out.mkdir(exist_ok=True)
     keep = set()
-    col_of = {c: (cid, name) for c, _, name, cid, _d in COLS}
+    col_of = {c: (cid, re.sub(r"<[^>]+>", "", name)) for c, _, name, cid, _d in COLS}
     for p in posts:
         url = f"{SITE}posts/{p['slug']}.html"
         img = abs_url(p.get("image", ""))
