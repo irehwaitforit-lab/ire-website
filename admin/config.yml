@@ -18,7 +18,7 @@ collections:
     label: 기록
     files:
       - name: posts
-        label: 기록 모음 (웨잇포잇 · 이레 · 릴리쌤)
+        label: 기록 모음 (이레 · 씀씀 · 웨잇포잇)
         file: posts.json
         format: json
         fields:
@@ -33,7 +33,11 @@ collections:
               - label: 어디에 올릴까요?
                 name: cat
                 widget: select
-                options: ["웨잇포잇", "작가 이레", "릴리쌤"]
+                options:
+                  - { label: "작가 이레", value: "작가 이레" }
+                  - { label: "씀씀", value: "씀씀" }
+                  - { label: "웨잇포잇", value: "웨잇포잇" }
+                  - { label: "릴리쌤 (예전 글, 첫 화면에 안 보임)", value: "릴리쌤" }
                 default: "웨잇포잇"
               - label: 날짜
                 name: date

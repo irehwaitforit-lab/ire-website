@@ -21,10 +21,11 @@ SITE = "https://irehwaitforit-lab.github.io/ire-website/"
 BASE_PATH = "/ire-website/"
 SITE_NAME = "이레의 기록"
 COLS = [
-    ("웨잇포잇", "출판사 대표", "웨잇포잇출판사", "w-press"),
-    ("작가 이레", "작가", "이레", "w-writer"),
-    ("릴리쌤", "영어 선생님", "릴리쌤", "w-teacher"),
+    ("작가 이레", "작가", "이레", "w-writer", "내 이야기를 쓴다."),
+    ("씀씀", "글쓰기 선생님", "씀씀", "w-ssum", "책을 위한 글쓰기를 함께한다. 2027년 2월에 시작한다."),
+    ("웨잇포잇", "출판사 대표", "웨잇포잇출판사", "w-press", "쓴 글을 책으로 만든다."),
 ]
+# 예전 '릴리쌤' 칸의 글은 첫 화면에는 안 나오고, 글 주소로는 계속 열려요.
 STEP = 5  # 첫 화면 칸마다 처음 보여 주는 글 수 (index.html 의 STEP 과 맞춤)
 
 e = lambda s: html.escape(str(s or ""), quote=True)
@@ -188,7 +189,7 @@ def write_post_pages(posts):
     out = ROOT / "posts"
     out.mkdir(exist_ok=True)
     keep = set()
-    col_of = {c: (cid, name) for c, _, name, cid in COLS}
+    col_of = {c: (cid, name) for c, _, name, cid, _d in COLS}
     for p in posts:
         url = f"{SITE}posts/{p['slug']}.html"
         img = abs_url(p.get("image", ""))
@@ -243,11 +244,11 @@ def update_index(posts):
     idx = ROOT / "index.html"
     s = idx.read_text(encoding="utf-8")
     cols = []
-    for c, k, h, cid in COLS:
+    for c, k, h, cid, d in COLS:
         lst = [p for p in posts if p.get("cat") == c]
         inner = "".join(post_card(p) for p in lst) or '<div class="empty">아직 올라온 기록이 없어요.</div>'
         cols.append(
-            f'<article class="work" id="{cid}"><div class="k">{k}</div><h3>{h}</h3>'
+            f'<article class="work" id="{cid}"><div class="k">{k}</div><h3>{h}</h3><p class="lead">{d}</p>'
             f'<div class="plist" data-col="{c}">{inner}</div></article>'
         )
     block = "<!--STATIC-POSTS-->" + "".join(cols) + "<!--/STATIC-POSTS-->"
