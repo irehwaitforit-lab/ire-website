@@ -2,7 +2,7 @@
 """posts.json 으로 검색엔진용 파일을 만들어요.
 
 - posts/<주소>.html  : 글마다 따로 열리는 페이지 (검색 결과에 뜨는 페이지)
-- index.html         : 기록 칸에 글을 미리 넣어 둬요 (자바스크립트 없이도 읽히게)
+- archive.html         : 기록 칸에 글을 미리 넣어 둬요 (자바스크립트 없이도 읽히게)
 - posts.generated.json : 첫 화면이 쓰는 글 목록 (글 주소 포함)
 - sitemap.xml, robots.txt
 
@@ -25,7 +25,7 @@ COLS = [
     ("씀씀", "글쓰기 선생님", "씀씀 <small>(내 이야기가 책이 될까?)</small>", "w-ssum", "책을 위한 글쓰기를 함께한다."),
     ("웨잇포잇", "출판사 대표", "웨잇포잇출판사", "w-press", "쓴 글을 책으로 만든다."),
 ]
-STEP = 5  # 첫 화면 칸마다 처음 보여 주는 글 수 (index.html 의 STEP 과 맞춤)
+STEP = 5  # 첫 화면 칸마다 처음 보여 주는 글 수 (archive.html 의 STEP 과 맞춤)
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 
@@ -135,39 +135,8 @@ POST_TMPL = """<!DOCTYPE html>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F93SZ6MJQL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-F93SZ6MJQL');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{{--bg:#fff;--ink:#151515;--soft:#6b6b6b;--line:#e6e6e6;--acc:#24407a}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}}
-a{{color:inherit}}
-nav{{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}}
-nav div{{max-width:760px;margin:0 auto;min-height:60px;display:flex;align-items:center;justify-content:space-between}}
-.logo{{font-family:"Gowun Batang",serif;font-size:20px;font-weight:700;text-decoration:none}}
-nav .back{{font-size:15px;color:var(--soft);text-decoration:none}}
-main{{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}}
-.k{{color:var(--acc);font-size:14px;font-weight:500}}
-h1{{font-family:"Gowun Batang",serif;font-size:clamp(28px,5vw,40px);line-height:1.3;letter-spacing:-.02em;margin:8px 0 10px}}
-time{{color:var(--soft);font-size:15px}}
-figure{{margin:28px 0}}
-img{{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}}
-figcaption{{font-size:14px;color:var(--soft);margin-top:8px}}
-.body p{{margin:0 0 1.2em}}
-.body h2,.body h3{{font-family:"Gowun Batang",serif;font-size:24px;line-height:1.35;margin:1.8em 0 .6em}}
-.body ul,.body ol{{padding-left:1.3em;margin:0 0 1.2em}}
-.body blockquote{{margin:0 0 1.2em;padding-left:16px;border-left:3px solid var(--line);color:var(--soft)}}
-.video{{position:relative;aspect-ratio:16/9;margin:28px 0;border-radius:8px;overflow:hidden;background:#000}}
-.video iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
-.more{{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}}
-footer{{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}}
-</style>
-<link rel="stylesheet" href="../doodle.css">
-</head>
-<body>
-<nav><div><a class="logo" href="../">이레</a><a class="back" href="../#{col_id}">← 기록 전체 보기</a></div></nav>
-<main>
+<link rel="stylesheet" href="../studio.css">
+</head><body><header class="frame bar"><a class="brand" href="../"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 13Q13 12 24 20Q34 13 45 13L44 36Q33 35 24 41Q13 35 4 36Z M24 20V40M9 21L17 24M9 27L17 30M31 24L39 21M31 30L39 27"/><path fill="currentColor" stroke="none" d="M24 14C8 3 23 -3 24 5C30 -5 39 5 24 14"/></svg>이레의 기록</a><a class="under" href="../#writing">첫 문장 써보기</a></header><main class="reading">
 <article>
 <div class="k">{cat}</div>
 <h1>{title}</h1>
@@ -176,9 +145,11 @@ footer{{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:13
 {paras}
 </div>
 </article>
-<div class="more"><a href="../#{col_id}">{col_name}의 다른 기록 보기</a></div>
+<aside class="adspace" hidden aria-label="광고"><small>광고</small></aside>
+<script src="../ad-settings.js" defer></script>
+<div class="more"><a href="../archive.html#{col_id}">{col_name}의 다른 기록 보기</a></div>
 </main>
-<footer>© 2026 이레 · 웨잇포잇출판사. All rights reserved.</footer>
+<footer><div class="frame flex"><a href="../">이레 · 웨잇포잇출판사</a><a href="../privacy.html">개인정보 안내</a></div></footer>
 </body>
 </html>
 """
@@ -240,21 +211,36 @@ def post_card(p):
 
 
 def update_index(posts):
-    idx = ROOT / "index.html"
+    idx = ROOT / "archive.html"
     s = idx.read_text(encoding="utf-8")
     cols = []
     for c, k, h, cid, d in COLS:
         lst = [p for p in posts if p.get("cat") == c]
-        inner = "".join(post_card(p) for p in lst) or '<div class="empty">아직 올라온 기록이 없어요.</div>'
+        inner = "".join(post_card(p) for p in lst) or '<div class="empty"><a class="under" href="./#writing">오늘의 글감으로 첫 문장 쓰기</a></div>'
         cols.append(
             f'<article class="work" id="{cid}"><div class="k">{k}</div><h3>{h}</h3><p class="lead">{d}</p>'
             f'<div class="plist" data-col="{c}">{inner}</div></article>'
         )
     block = "<!--STATIC-POSTS-->" + "".join(cols) + "<!--/STATIC-POSTS-->"
     s2, n = re.subn(r"<!--STATIC-POSTS-->.*?<!--/STATIC-POSTS-->", lambda m: block, s, flags=re.S)
-    assert n == 1, "index.html 에 STATIC-POSTS 표시가 없어요"
+    assert n == 1, "archive.html 에 STATIC-POSTS 표시가 없어요"
     if s2 != s:
         idx.write_text(s2, encoding="utf-8")
+
+
+def update_home(posts):
+    page = ROOT / "index.html"
+    source = page.read_text(encoding="utf-8")
+    if "<!--RECENT-->" not in source and "<!--STATIC-POSTS-->" in source:  # Legacy homepage during migration
+        return
+    recent = [p for p in posts if "모집" not in p["title"]][:3]
+    links = "".join(
+        f'<a class="story" href="posts/{p["slug"]}.html"><time>{html.escape(p["date"])}　{html.escape(p["cat"])}</time>{html.escape(p["title"])}</a>'
+        for p in recent
+    )
+    result, count = re.subn(r"<!--RECENT-->.*?<!--/RECENT-->", lambda _: "<!--RECENT-->" + links + "<!--/RECENT-->", source, flags=re.S)
+    assert count == 1
+    page.write_text(result, encoding="utf-8")
 
 
 def write_generated(posts):
@@ -266,6 +252,7 @@ def write_generated(posts):
 def write_sitemap(posts):
     newest = posts[0]["date"] if posts else ""
     rows = [f"  <url><loc>{SITE}</loc>{f'<lastmod>{newest}</lastmod>' if newest else ''}</url>"]
+    rows.append(f"  <url><loc>{SITE}archive.html</loc></url>")
     rows += [f"  <url><loc>{SITE}posts/{p['slug']}.html</loc><lastmod>{p['date']}</lastmod></url>" for p in posts]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -281,6 +268,7 @@ if __name__ == "__main__":
     posts = load_posts()
     write_post_pages(posts)
     update_index(posts)
+    update_home(posts)
     write_generated(posts)
     write_sitemap(posts)
     print(f"글 {len(posts)}개 반영")
