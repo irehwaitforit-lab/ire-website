@@ -9,6 +9,7 @@ on:
       - posts.json
       - tools/build.py
       - index.html
+      - archive.html
   workflow_dispatch:
 
 permissions:
@@ -30,7 +31,7 @@ jobs:
       - run: python tools/build.py
       - name: 바뀐 파일 올리기
         run: |
-          git add -A posts index.html posts.generated.json sitemap.xml robots.txt
+          git add -A posts archive.html index.html posts.generated.json sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "바뀐 것 없음"
             exit 0
